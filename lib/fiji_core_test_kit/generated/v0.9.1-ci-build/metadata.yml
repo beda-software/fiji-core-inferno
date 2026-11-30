@@ -1,0 +1,3448 @@
+---
+:ig_id: fj.gov.health.fhir.core
+:ig_title: Fiji Core
+:ig_module_name_prefix: FijiCore
+:ig_test_id_prefix: fiji_core
+:ig_version: v0.9.1-ci-build
+:groups:
+- :name: fiji_patient
+  :class_name: FijiPatientSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Patient
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  :profile_name: Fiji Patient
+  :profile_version: 0.9.1
+  :title: Fiji Patient
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Patient.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts:
+  - extension.extension.valueCodeableConcept
+  :must_supports:
+    :extensions:
+    - :id: Patient.birthDate.extension:birthDateVerified
+      :url: https://core.fhir.health.gov.fj/StructureDefinition/birthdate-verified-indicator
+    :slices:
+    - :slice_id: Patient.identifier:nationalHealthNumber
+      :slice_name: nationalHealthNumber
+      :path: identifier
+      :discriminator:
+        :type: value
+        :values:
+        - :path: system
+          :value: http://fhir.health.gov.fj/identifier/national-health-number
+    :elements:
+    - :path: identifier.system
+    - :path: identifier.value
+    - :path: gender
+    - :path: birthDate
+  :mandatory_elements:
+  - Patient.extension.extension.url
+  - Patient.extension.extension.value[x]
+  - Patient.extension.url
+  - Patient.identifier
+  - Patient.identifier.system
+  - Patient.identifier.value
+  - Patient.name
+  - Patient.communication.language
+  - Patient.link.other
+  - Patient.link.type
+  :bindings:
+  - :type: CodeableConcept
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/iso3166-1-2
+    :path: extension.extension.value
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/identifier-use
+    :path: identifier.use
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/identifier-use
+    :path: identifier.use
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/administrative-gender
+    :path: gender
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/administrative-gender
+    :path: contact.gender
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/link-type
+    :path: link.type
+  - :type: CodeableConcept
+    :strength: extensible
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-yasana
+    :path: value
+    :extensions:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+    - yasana
+  - :type: CodeableConcept
+    :strength: extensible
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-tikina
+    :path: value
+    :extensions:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+    - tikina
+  - :type: CodeableConcept
+    :strength: extensible
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-korodina
+    :path: value
+    :extensions:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+    - korodina
+  - :type: CodeableConcept
+    :strength: extensible
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-yavusa
+    :path: value
+    :extensions:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+    - yavusa
+  - :type: CodeableConcept
+    :strength: extensible
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-mataqali
+    :path: value
+    :extensions:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+    - mataqali
+  - :type: CodeableConcept
+    :strength: extensible
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-tokatoka
+    :path: value
+    :extensions:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+    - tokatoka
+  - :type: CodeableConcept
+    :strength: extensible
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-occupation
+    :path: value
+    :extensions:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient-occupation
+  - :type: CodeableConcept
+    :strength: extensible
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-ethnicity
+    :path: value
+    :extensions:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient-ethnicity
+  :references:
+  - :path: Patient.identifier.assigner
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - :path: Patient.identifier.assigner
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - :path: Patient.contact.organization
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - :path: Patient.generalPractitioner
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+  - :path: Patient.generalPractitioner
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+    - http://hl7.org/fhir/StructureDefinition/Practitioner
+    :resource_types:
+    - Practitioner
+  - :path: Patient.generalPractitioner
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole
+    :resource_types:
+    - PractitionerRole
+  - :path: Patient.managingOrganization
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+    :resource_types:
+    - Organization
+  - :path: Patient.link.other
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-related-person
+    :resource_types:
+    - Patient
+    - RelatedPerson
+  :delayed_references:
+  - :path: generalPractitioner
+    :resources:
+    - Practitioner
+  - :path: generalPractitioner
+    :resources:
+    - PractitionerRole
+  - :path: managingOrganization
+    :resources:
+    - Organization
+  - :path: link.other
+    :resources:
+    - RelatedPerson
+- :name: fiji_facility
+  :class_name: FijiFacilitySequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Organization
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+  :profile_name: Fiji Healthcare Facility or Organization
+  :profile_version: 0.9.1
+  :title: Organization Fiji Healthcare Facility or
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Healthcare Facility or Organization.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: &1 []
+  :revincludes: &2 []
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: Organization.identifier:nationalOrganizationId
+      :slice_name: nationalOrganizationId
+      :path: identifier
+      :discriminator:
+        :type: value
+        :values:
+        - :path: system
+          :value: http://fhir.health.gov.fj/identifier/facility
+    :elements:
+    - :path: identifier
+    - :path: active
+    - :path: type
+    - :path: name
+    - :path: telecom
+    - :path: address
+    - :path: partOf
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+  :mandatory_elements:
+  - Organization.identifier
+  - Organization.identifier.system
+  - Organization.identifier.value
+  - Organization.name
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/identifier-use
+    :path: identifier.use
+  :references:
+  - :path: Organization.identifier.assigner
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - :path: Organization.partOf
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+    :resource_types:
+    - Organization
+  - :path: Organization.endpoint
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Endpoint|4.0.1
+  :delayed_references:
+  - :path: partOf
+    :resources:
+    - Organization
+- :name: fiji_administrative_zone
+  :class_name: FijiAdministrativeZoneSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Organization
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+  :profile_name: Fiji Healthcare Administrative Zone
+  :profile_version: 0.9.1
+  :title: Organization Fiji Healthcare Administrative Zone
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Healthcare Administrative Zone.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: *1
+  :revincludes: *2
+  :required_concepts:
+  - type
+  :must_supports:
+    :extensions: []
+    :slices: []
+    :elements:
+    - :path: active
+    - :path: type
+    - :path: name
+    - :path: telecom
+    - :path: address
+    - :path: partOf
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+  :mandatory_elements:
+  - Organization.type
+  - Organization.name
+  :bindings:
+  - :type: CodeableConcept
+    :strength: required
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-admin-zones
+    :path: type
+  :references:
+  - :path: Organization.partOf
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+    :resource_types:
+    - Organization
+  - :path: Organization.endpoint
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Endpoint|4.0.1
+  :delayed_references:
+  - :path: partOf
+    :resources:
+    - Organization
+- :name: fiji_practitioner
+  :class_name: FijiPractitionerSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Practitioner
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+  :profile_name: Fiji Practitioner
+  :profile_version: 0.9.1
+  :title: Fiji Practitioner
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Practitioner.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: Practitioner.identifier:medicalRegistrationNumber
+      :slice_name: medicalRegistrationNumber
+      :path: identifier
+      :discriminator:
+        :type: value
+        :values:
+        - :path: system
+          :value:
+    :elements:
+    - :path: identifier
+    - :path: gender
+  :mandatory_elements:
+  - Practitioner.identifier
+  - Practitioner.identifier.system
+  - Practitioner.identifier.value
+  - Practitioner.name
+  - Practitioner.name.use
+  - Practitioner.qualification.code
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/identifier-use
+    :path: identifier.use
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/administrative-gender
+    :path: gender
+  - :type: CodeableConcept
+    :strength: extensible
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-yasana
+    :path: value
+    :extensions:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+    - yasana
+  - :type: CodeableConcept
+    :strength: extensible
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-tikina
+    :path: value
+    :extensions:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+    - tikina
+  - :type: CodeableConcept
+    :strength: extensible
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-korodina
+    :path: value
+    :extensions:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+    - korodina
+  - :type: CodeableConcept
+    :strength: extensible
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-yavusa
+    :path: value
+    :extensions:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+    - yavusa
+  - :type: CodeableConcept
+    :strength: extensible
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-mataqali
+    :path: value
+    :extensions:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+    - mataqali
+  - :type: CodeableConcept
+    :strength: extensible
+    :system: https://core.fhir.health.gov.fj/ValueSet/fiji-tokatoka
+    :path: value
+    :extensions:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+    - tokatoka
+  :references:
+  - :path: Practitioner.identifier.assigner
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - :path: Practitioner.qualification.issuer
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  :delayed_references: []
+- :name: fiji_practitioner_role
+  :class_name: FijiPractitionerRoleSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: PractitionerRole
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+  :profile_name: Fiji Practitioner Role
+  :profile_version: 0.9.1
+  :title: Fiji Practitioner Role
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Practitioner Role.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices: []
+    :elements: []
+  :mandatory_elements:
+  - PractitionerRole.practitioner
+  - PractitionerRole.organization
+  - PractitionerRole.code
+  - PractitionerRole.notAvailable.description
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/days-of-week
+    :path: availableTime.daysOfWeek
+  :references:
+  - :path: PractitionerRole.practitioner
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+    :resource_types:
+    - Practitioner
+  - :path: PractitionerRole.organization
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+    :resource_types:
+    - Organization
+  - :path: PractitionerRole.location
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Location|4.0.1
+  - :path: PractitionerRole.healthcareService
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/HealthcareService|4.0.1
+  - :path: PractitionerRole.endpoint
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Endpoint|4.0.1
+  :delayed_references:
+  - :path: practitioner
+    :resources:
+    - Practitioner
+  - :path: organization
+    :resources:
+    - Organization
+    - Organization
+- :name: fiji_location
+  :class_name: FijiLocationSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Location
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-location
+  :profile_name: Fiji Healthcare Location
+  :profile_version: 0.9.1
+  :title: Fiji Healthcare Location
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Healthcare Location.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices: []
+    :elements:
+    - :path: address
+  :mandatory_elements:
+  - Location.position.longitude
+  - Location.position.latitude
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/location-status
+    :path: status
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/location-mode
+    :path: mode
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/days-of-week
+    :path: hoursOfOperation.daysOfWeek
+  :references:
+  - :path: Location.managingOrganization
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - :path: Location.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Location|4.0.1
+  - :path: Location.endpoint
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Endpoint|4.0.1
+  :delayed_references: []
+- :name: fiji_related_person
+  :class_name: FijiRelatedPersonSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: RelatedPerson
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-related-person
+  :profile_name: Fiji Healthcare Related Person
+  :profile_version: 0.9.1
+  :title: Fiji Healthcare Related Person
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Healthcare Related Person.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices: []
+    :elements: []
+  :mandatory_elements:
+  - RelatedPerson.patient
+  - RelatedPerson.communication.language
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/administrative-gender
+    :path: gender
+  :references:
+  - :path: RelatedPerson.patient
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+  :delayed_references: []
+- :name: fiji_allergy_intolerance
+  :class_name: FijiAllergyIntoleranceSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: AllergyIntolerance
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-allergy-intolerance
+  :profile_name: Fiji Allergy/Intolerance
+  :profile_version: 0.9.1
+  :title: Fiji Allergy/Intolerance
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Allergy/Intolerance.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts:
+  - clinicalStatus
+  - verificationStatus
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: AllergyIntolerance.onset[x]:onsetDateTime
+      :slice_name: onsetDateTime
+      :path: onset[x]
+      :discriminator:
+        :type: type
+        :code: DateTime
+    :elements:
+    - :path: clinicalStatus
+    - :path: verificationStatus
+    - :path: category
+    - :path: criticality
+    - :path: code
+    - :path: note
+    - :path: reaction
+    - :path: reaction.manifestation
+    - :path: reaction.severity
+  :mandatory_elements:
+  - AllergyIntolerance.category
+  - AllergyIntolerance.code
+  - AllergyIntolerance.patient
+  - AllergyIntolerance.reaction.manifestation
+  :bindings:
+  - :type: CodeableConcept
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/allergyintolerance-clinical
+    :path: clinicalStatus
+  - :type: CodeableConcept
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/allergyintolerance-verification
+    :path: verificationStatus
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/allergy-intolerance-type
+    :path: type
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/allergy-intolerance-category
+    :path: category
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/allergy-intolerance-criticality
+    :path: criticality
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/reaction-event-severity
+    :path: reaction.severity
+  :references:
+  - :path: AllergyIntolerance.patient
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: AllergyIntolerance.encounter
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Encounter|4.0.1
+  - :path: AllergyIntolerance.recorder
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+    :resource_types:
+    - Practitioner
+    - PractitionerRole
+  - :path: AllergyIntolerance.asserter
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+  :delayed_references:
+  - :path: recorder
+    :resources:
+    - Practitioner
+    - PractitionerRole
+- :name: fiji_condition
+  :class_name: FijiConditionSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Condition
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-condition
+  :profile_name: Fiji Condition
+  :profile_version: 0.9.1
+  :title: Fiji Condition
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Condition.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts:
+  - clinicalStatus
+  - verificationStatus
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: Condition.onset[x]:onsetDateTime
+      :slice_name: onsetDateTime
+      :path: onset[x]
+      :discriminator:
+        :type: type
+        :code: DateTime
+    :elements:
+    - :path: clinicalStatus
+    - :path: verificationStatus
+    - :path: category
+    - :path: severity
+    - :path: abatement[x]
+    - :path: note
+  :mandatory_elements:
+  - Condition.clinicalStatus
+  - Condition.category
+  - Condition.code
+  - Condition.subject
+  :bindings:
+  - :type: CodeableConcept
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/condition-clinical
+    :path: clinicalStatus
+  - :type: CodeableConcept
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/condition-ver-status
+    :path: verificationStatus
+  :references:
+  - :path: Condition.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Condition.encounter
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Encounter|4.0.1
+  - :path: Condition.recorder
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - :path: Condition.asserter
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - :path: Condition.stage.assessment
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/ClinicalImpression|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DiagnosticReport|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Observation|4.0.1
+  - :path: Condition.evidence.detail
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  :delayed_references: []
+- :name: fiji_encounter
+  :class_name: FijiEncounterSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Encounter
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+  :profile_name: Fiji Healthcare Encounter
+  :profile_version: 0.9.1
+  :title: Fiji Healthcare Encounter
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Healthcare Encounter.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts:
+  - participant.type
+  :must_supports:
+    :extensions: []
+    :slices: []
+    :elements:
+    - :path: identifier
+    - :path: status
+    - :path: class
+    - :path: serviceType
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: participant.type
+    - :path: participant.individual
+      :types:
+      - Reference
+    - :path: period
+    - :path: reasonCode
+    - :path: reasonReference
+      :types:
+      - Reference
+  :mandatory_elements:
+  - Encounter.status
+  - Encounter.statusHistory.status
+  - Encounter.statusHistory.period
+  - Encounter.class
+  - Encounter.classHistory.class
+  - Encounter.classHistory.period
+  - Encounter.subject
+  - Encounter.diagnosis.condition
+  - Encounter.location.location
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/encounter-status
+    :path: status
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/encounter-status
+    :path: statusHistory.status
+  - :type: CodeableConcept
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/encounter-participant-type
+    :path: participant.type
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/encounter-location-status
+    :path: location.status
+  :references:
+  - :path: Encounter.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Encounter.episodeOfCare
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/EpisodeOfCare|4.0.1
+  - :path: Encounter.basedOn
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - :path: Encounter.participant.individual
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-related-person
+    :resource_types:
+    - Practitioner
+    - PractitionerRole
+    - RelatedPerson
+  - :path: Encounter.appointment
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Appointment|4.0.1
+  - :path: Encounter.reasonReference
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-condition
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-procedure
+    :resource_types:
+    - Condition
+    - Procedure
+  - :path: Encounter.diagnosis.condition
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Condition|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+  - :path: Encounter.account
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Account|4.0.1
+  - :path: Encounter.hospitalization.origin
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Location|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - :path: Encounter.hospitalization.destination
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Location|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - :path: Encounter.location.location
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-location
+    :resource_types:
+    - Location
+  - :path: Encounter.serviceProvider
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+    :resource_types:
+    - Organization
+  - :path: Encounter.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Encounter|4.0.1
+  :delayed_references:
+  - :path: participant.individual
+    :resources:
+    - Practitioner
+    - PractitionerRole
+    - RelatedPerson
+  - :path: reasonReference
+    :resources:
+    - Condition
+    - Procedure
+  - :path: location.location
+    :resources:
+    - Location
+  - :path: serviceProvider
+    :resources:
+    - Organization
+- :name: fiji_immunization
+  :class_name: FijiImmunizationSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Immunization
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-immunization
+  :profile_name: Fiji Immunization
+  :profile_version: 0.9.1
+  :title: Fiji Immunization
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Immunization.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: Immunization.occurrence[x]:occurrenceDateTime
+      :slice_name: occurrenceDateTime
+      :path: occurrence[x]
+      :discriminator:
+        :type: type
+        :code: DateTime
+    :elements:
+    - :path: status
+    - :path: vaccineCode
+    - :path: occurrence[x]
+    - :path: lotNumber
+    - :path: site
+    - :path: note
+    - :path: reaction.date
+    - :path: reaction.detail
+      :types:
+      - Reference
+  :mandatory_elements:
+  - Immunization.status
+  - Immunization.vaccineCode
+  - Immunization.patient
+  - Immunization.occurrence[x]
+  - Immunization.performer.actor
+  - Immunization.reaction.date
+  - Immunization.reaction.detail
+  - Immunization.protocolApplied.doseNumber[x]
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/immunization-status
+    :path: status
+  :references:
+  - :path: Immunization.patient
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Immunization.encounter
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: Immunization.location
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-location
+    :resource_types:
+    - Location
+  - :path: Immunization.manufacturer
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - :path: Immunization.performer.actor
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+    :resource_types:
+    - Practitioner
+    - PractitionerRole
+    - Organization
+  - :path: Immunization.reasonReference
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Condition|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Observation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DiagnosticReport|4.0.1
+  - :path: Immunization.reaction.detail
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Observation|4.0.1
+  - :path: Immunization.protocolApplied.authority
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  :delayed_references:
+  - :path: encounter
+    :resources:
+    - Encounter
+  - :path: location
+    :resources:
+    - Location
+  - :path: performer.actor
+    :resources:
+    - Practitioner
+    - PractitionerRole
+    - Organization
+- :name: fiji_procedure
+  :class_name: FijiProcedureSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Procedure
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-procedure
+  :profile_name: Fiji Healthcare Procedure
+  :profile_version: 0.9.1
+  :title: Fiji Healthcare Procedure
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Healthcare Procedure.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices: []
+    :elements:
+    - :path: basedOn
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-service-request
+    - :path: status
+    - :path: category
+    - :path: code
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: performed[x]
+    - :path: performer
+    - :path: reasonCode
+    - :path: bodySite
+    - :path: outcome
+    - :path: complication
+    - :path: note
+  :mandatory_elements:
+  - Procedure.status
+  - Procedure.code
+  - Procedure.subject
+  - Procedure.performer.actor
+  - Procedure.focalDevice.manipulated
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/event-status
+    :path: status
+  :references:
+  - :path: Procedure.basedOn
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-service-request
+    :resource_types:
+    - ServiceRequest
+  - :path: Procedure.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Observation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationAdministration|4.0.1
+  - :path: Procedure.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Procedure.encounter
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: Procedure.recorder
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+  - :path: Procedure.asserter
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+  - :path: Procedure.performer.actor
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Practitioner
+    - PractitionerRole
+    - Organization
+    - Patient
+  - :path: Procedure.performer.onBehalfOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - :path: Procedure.location
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Location|4.0.1
+  - :path: Procedure.reasonReference
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Condition|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Observation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DiagnosticReport|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+  - :path: Procedure.report
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DiagnosticReport|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Composition|4.0.1
+  - :path: Procedure.complicationDetail
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Condition|4.0.1
+  - :path: Procedure.focalDevice.manipulated
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+  - :path: Procedure.usedReference
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Medication|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Substance|4.0.1
+  :delayed_references:
+  - :path: basedOn
+    :resources:
+    - ServiceRequest
+  - :path: encounter
+    :resources:
+    - Encounter
+  - :path: performer.actor
+    :resources:
+    - Practitioner
+    - PractitionerRole
+    - Organization
+- :name: fiji_diagnostic_observation
+  :class_name: FijiDiagnosticObservationSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Observation
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-diagnostic-observation
+  :profile_name: Fiji Diagnostic Observation
+  :profile_version: 0.9.1
+  :title: Observation Fiji Diagnostic
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Diagnostic Observation.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: &3 []
+  :revincludes: &4 []
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices: []
+    :elements:
+    - :path: status
+    - :path: category
+    - :path: code
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: effective[x]
+    - :path: performer
+      :types:
+      - Reference
+    - :path: value[x]
+    - :path: dataAbsentReason
+    - :path: note
+    - :path: bodySite
+    - :path: hasMember
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-diagnostic-observation
+    - :path: component
+    - :path: component.code
+    - :path: component.value[x]
+    - :path: component.dataAbsentReason
+  :mandatory_elements:
+  - Observation.status
+  - Observation.category
+  - Observation.code
+  - Observation.subject
+  - Observation.effective[x]
+  - Observation.component.code
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/observation-status
+    :path: status
+  :references:
+  - :path: Observation.basedOn
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/NutritionOrder|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - :path: Observation.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/MedicationAdministration|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationDispense|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationStatement|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Immunization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+  - :path: Observation.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Observation.focus
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  - :path: Observation.encounter
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: Observation.performer
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+    :resource_types:
+    - Patient
+    - Practitioner
+    - PractitionerRole
+    - Organization
+  - :path: Observation.specimen
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+  - :path: Observation.device
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceMetric|4.0.1
+  - :path: Observation.hasMember
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-diagnostic-observation
+    :resource_types:
+    - Observation
+  - :path: Observation.derivedFrom
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Media|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Observation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+  :delayed_references:
+  - :path: encounter
+    :resources:
+    - Encounter
+  - :path: performer
+    :resources:
+    - Practitioner
+    - PractitionerRole
+    - Organization
+  - :path: hasMember
+    :resources:
+    - Observation
+- :name: fiji_pathology_observation
+  :class_name: FijiPathologyObservationSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Observation
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation
+  :profile_name: Fiji Pathology Observation
+  :profile_version: 0.9.1
+  :title: Observation Fiji Pathology
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Pathology Observation.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: *3
+  :revincludes: *4
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices: []
+    :elements:
+    - :path: status
+    - :path: category
+    - :path: code
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: effective[x]
+    - :path: performer
+      :types:
+      - Reference
+    - :path: value[x]
+    - :path: dataAbsentReason
+    - :path: interpretation
+    - :path: note
+    - :path: specimen
+      :types:
+      - Reference
+    - :path: referenceRange
+    - :path: hasMember
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation
+    - :path: component
+    - :path: component.code
+    - :path: component.value[x]
+    - :path: component.dataAbsentReason
+  :mandatory_elements:
+  - Observation.status
+  - Observation.category
+  - Observation.code
+  - Observation.subject
+  - Observation.effective[x]
+  - Observation.component.code
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/observation-status
+    :path: status
+  :references:
+  - :path: Observation.basedOn
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/NutritionOrder|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - :path: Observation.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/MedicationAdministration|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationDispense|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationStatement|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Immunization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+  - :path: Observation.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Observation.focus
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  - :path: Observation.encounter
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: Observation.performer
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+    :resource_types:
+    - Patient
+    - Practitioner
+    - PractitionerRole
+    - Organization
+  - :path: Observation.specimen
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+  - :path: Observation.device
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceMetric|4.0.1
+  - :path: Observation.hasMember
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation
+    :resource_types:
+    - Observation
+  - :path: Observation.derivedFrom
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Media|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Observation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+  :delayed_references:
+  - :path: encounter
+    :resources:
+    - Encounter
+  - :path: performer
+    :resources:
+    - Practitioner
+    - PractitionerRole
+    - Organization
+  - :path: hasMember
+    :resources:
+    - Observation
+- :name: fiji_vital_blood_pressure
+  :class_name: FijiVitalBloodPressureSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Observation
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-blood-pressure
+  :profile_name: Blood Pressure Observation
+  :profile_version: 0.9.1
+  :title: Observation Blood Pressure
+  :short_description: Verify support for the server capabilities required by the Blood
+    Pressure Observation.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: *3
+  :revincludes: *4
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: Observation.value[x]:valueQuantity
+      :slice_name: valueQuantity
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Quantity
+    - :slice_id: Observation.category:VSCat
+      :slice_name: VSCat
+      :path: category
+      :discriminator:
+        :type: value
+        :values:
+        - :path: coding.code
+          :value: vital-signs
+        - :path: coding.system
+          :value: http://terminology.hl7.org/CodeSystem/observation-category
+    - :slice_id: Observation.component:SystolicBP
+      :slice_name: SystolicBP
+      :path: component
+      :discriminator:
+        :type: value
+        :values:
+        - :path: code.coding.code
+          :value: 8480-6
+        - :path: code.coding.system
+          :value: http://loinc.org
+    - :slice_id: Observation.component:DiastolicBP
+      :slice_name: DiastolicBP
+      :path: component
+      :discriminator:
+        :type: value
+        :values:
+        - :path: code.coding.code
+          :value: 8462-4
+        - :path: code.coding.system
+          :value: http://loinc.org
+    :elements:
+    - :path: status
+    - :path: category
+    - :path: category:VSCat.coding
+    - :path: category:VSCat.coding.system
+      :fixed_value: http://terminology.hl7.org/CodeSystem/observation-category
+    - :path: category:VSCat.coding.code
+      :fixed_value: vital-signs
+    - :path: code
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: effective[x]
+    - :path: value[x]
+    - :path: dataAbsentReason
+    - :path: component
+    - :path: component.code
+    - :path: component.value[x]
+    - :path: component.dataAbsentReason
+    - :path: component:SystolicBP.code
+    - :path: component:SystolicBP.value[x]
+    - :path: component:SystolicBP.value[x].value
+    - :path: component:SystolicBP.value[x].unit
+    - :path: component:SystolicBP.value[x].system
+      :fixed_value: http://unitsofmeasure.org
+    - :path: component:SystolicBP.value[x].code
+      :fixed_value: mm[Hg]
+    - :path: component:SystolicBP.dataAbsentReason
+    - :path: component:DiastolicBP.code
+    - :path: component:DiastolicBP.value[x]
+    - :path: component:DiastolicBP.value[x].value
+    - :path: component:DiastolicBP.value[x].unit
+    - :path: component:DiastolicBP.value[x].system
+      :fixed_value: http://unitsofmeasure.org
+    - :path: component:DiastolicBP.value[x].code
+      :fixed_value: mm[Hg]
+    - :path: component:DiastolicBP.dataAbsentReason
+  :mandatory_elements:
+  - Observation.extension.url
+  - Observation.extension.value[x]
+  - Observation.status
+  - Observation.category
+  - Observation.category.coding
+  - Observation.category.coding.system
+  - Observation.category.coding.code
+  - Observation.code
+  - Observation.code.coding
+  - Observation.code.coding.system
+  - Observation.code.coding.code
+  - Observation.subject
+  - Observation.effective[x]
+  - Observation.component
+  - Observation.component.code
+  - Observation.component.code.coding
+  - Observation.component.code.coding.system
+  - Observation.component.code.coding.code
+  - Observation.component.value[x].value
+  - Observation.component.value[x].unit
+  - Observation.component.value[x].system
+  - Observation.component.value[x].code
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/observation-status
+    :path: status
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/quantity-comparator
+    :path: component.value.comparator
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/quantity-comparator
+    :path: component.value.comparator
+  :references:
+  - :path: Observation.basedOn
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/NutritionOrder|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - :path: Observation.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/MedicationAdministration|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationDispense|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationStatement|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Immunization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+  - :path: Observation.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Observation.focus
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  - :path: Observation.encounter
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: Observation.performer
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/CareTeam|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - :path: Observation.specimen
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+  - :path: Observation.device
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceMetric|4.0.1
+  - :path: Observation.hasMember
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  - :path: Observation.derivedFrom
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Media|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  :delayed_references:
+  - :path: encounter
+    :resources:
+    - Encounter
+- :name: fiji_vital_bmi
+  :class_name: FijiVitalBmiSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Observation
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-bmi
+  :profile_name: BMI Vitals - Fiji
+  :profile_version: 0.9.1
+  :title: Observation BMI Vitals - Fiji
+  :short_description: Verify support for the server capabilities required by the BMI
+    Vitals - Fiji.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: *3
+  :revincludes: *4
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: Observation.value[x]:valueQuantity
+      :slice_name: valueQuantity
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Quantity
+    - :slice_id: Observation.category:VSCat
+      :slice_name: VSCat
+      :path: category
+      :discriminator:
+        :type: value
+        :values:
+        - :path: coding.code
+          :value: vital-signs
+        - :path: coding.system
+          :value: http://terminology.hl7.org/CodeSystem/observation-category
+    :elements:
+    - :path: status
+    - :path: category
+    - :path: category:VSCat.coding
+    - :path: category:VSCat.coding.system
+      :fixed_value: http://terminology.hl7.org/CodeSystem/observation-category
+    - :path: category:VSCat.coding.code
+      :fixed_value: vital-signs
+    - :path: code
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: effective[x]
+    - :path: value[x]
+    - :path: value[x]:valueQuantity.value
+    - :path: value[x]:valueQuantity.unit
+    - :path: value[x]:valueQuantity.system
+      :fixed_value: http://unitsofmeasure.org
+    - :path: value[x]:valueQuantity.code
+      :fixed_value: kg/m2
+    - :path: dataAbsentReason
+    - :path: component
+    - :path: component.code
+    - :path: component.value[x]
+    - :path: component.dataAbsentReason
+  :mandatory_elements:
+  - Observation.status
+  - Observation.category
+  - Observation.category.coding
+  - Observation.category.coding.system
+  - Observation.category.coding.code
+  - Observation.code
+  - Observation.code.coding
+  - Observation.code.coding.system
+  - Observation.code.coding.code
+  - Observation.subject
+  - Observation.effective[x]
+  - Observation.value[x]
+  - Observation.value[x].value
+  - Observation.value[x].unit
+  - Observation.value[x].system
+  - Observation.value[x].code
+  - Observation.component.code
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/observation-status
+    :path: status
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/quantity-comparator
+    :path: value.comparator
+  :references:
+  - :path: Observation.basedOn
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/NutritionOrder|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - :path: Observation.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/MedicationAdministration|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationDispense|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationStatement|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Immunization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+  - :path: Observation.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Observation.focus
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  - :path: Observation.encounter
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: Observation.performer
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/CareTeam|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - :path: Observation.specimen
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+  - :path: Observation.device
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceMetric|4.0.1
+  - :path: Observation.hasMember
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  - :path: Observation.derivedFrom
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Media|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  :delayed_references:
+  - :path: encounter
+    :resources:
+    - Encounter
+- :name: fiji_vital_body_temperature
+  :class_name: FijiVitalBodyTemperatureSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Observation
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-body-temperature
+  :profile_name: Body Temperature Vitals - Fiji
+  :profile_version: 0.9.1
+  :title: Observation Body Temperature Vitals - Fiji
+  :short_description: Verify support for the server capabilities required by the Body
+    Temperature Vitals - Fiji.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: *3
+  :revincludes: *4
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: Observation.value[x]:valueQuantity
+      :slice_name: valueQuantity
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Quantity
+    - :slice_id: Observation.category:VSCat
+      :slice_name: VSCat
+      :path: category
+      :discriminator:
+        :type: value
+        :values:
+        - :path: coding.code
+          :value: vital-signs
+        - :path: coding.system
+          :value: http://terminology.hl7.org/CodeSystem/observation-category
+    :elements:
+    - :path: status
+    - :path: category
+    - :path: category:VSCat.coding
+    - :path: category:VSCat.coding.system
+      :fixed_value: http://terminology.hl7.org/CodeSystem/observation-category
+    - :path: category:VSCat.coding.code
+      :fixed_value: vital-signs
+    - :path: code
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: effective[x]
+    - :path: value[x]
+    - :path: value[x]:valueQuantity.value
+    - :path: value[x]:valueQuantity.unit
+    - :path: value[x]:valueQuantity.system
+      :fixed_value: http://unitsofmeasure.org
+    - :path: value[x]:valueQuantity.code
+    - :path: dataAbsentReason
+    - :path: bodySite
+    - :path: component
+    - :path: component.code
+    - :path: component.value[x]
+    - :path: component.dataAbsentReason
+  :mandatory_elements:
+  - Observation.status
+  - Observation.category
+  - Observation.category.coding
+  - Observation.category.coding.system
+  - Observation.category.coding.code
+  - Observation.code
+  - Observation.code.coding
+  - Observation.code.coding.system
+  - Observation.code.coding.code
+  - Observation.subject
+  - Observation.effective[x]
+  - Observation.value[x].value
+  - Observation.value[x].unit
+  - Observation.value[x].system
+  - Observation.value[x].code
+  - Observation.component.code
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/observation-status
+    :path: status
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/quantity-comparator
+    :path: value.comparator
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/ucum-bodytemp
+    :path: value.code
+  :references:
+  - :path: Observation.basedOn
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/NutritionOrder|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - :path: Observation.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/MedicationAdministration|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationDispense|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationStatement|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Immunization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+  - :path: Observation.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Observation.focus
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  - :path: Observation.encounter
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: Observation.performer
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/CareTeam|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - :path: Observation.specimen
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+  - :path: Observation.device
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceMetric|4.0.1
+  - :path: Observation.hasMember
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  - :path: Observation.derivedFrom
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Media|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  :delayed_references:
+  - :path: encounter
+    :resources:
+    - Encounter
+- :name: fiji_vital_head_circumference
+  :class_name: FijiVitalHeadCircumferenceSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Observation
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-head-circumference
+  :profile_name: Head circumference Vitals - Fiji
+  :profile_version: 0.9.1
+  :title: Observation Head circumference Vitals - Fiji
+  :short_description: Verify support for the server capabilities required by the Head
+    circumference Vitals - Fiji.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: *3
+  :revincludes: *4
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: Observation.value[x]:valueQuantity
+      :slice_name: valueQuantity
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Quantity
+    - :slice_id: Observation.category:VSCat
+      :slice_name: VSCat
+      :path: category
+      :discriminator:
+        :type: value
+        :values:
+        - :path: coding.code
+          :value: vital-signs
+        - :path: coding.system
+          :value: http://terminology.hl7.org/CodeSystem/observation-category
+    :elements:
+    - :path: status
+    - :path: category
+    - :path: category:VSCat.coding
+    - :path: category:VSCat.coding.system
+      :fixed_value: http://terminology.hl7.org/CodeSystem/observation-category
+    - :path: category:VSCat.coding.code
+      :fixed_value: vital-signs
+    - :path: code
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: effective[x]
+    - :path: value[x]
+    - :path: value[x]:valueQuantity.value
+    - :path: value[x]:valueQuantity.unit
+    - :path: value[x]:valueQuantity.system
+      :fixed_value: http://unitsofmeasure.org
+    - :path: value[x]:valueQuantity.code
+    - :path: dataAbsentReason
+    - :path: component
+    - :path: component.code
+    - :path: component.value[x]
+    - :path: component.dataAbsentReason
+  :mandatory_elements:
+  - Observation.status
+  - Observation.category
+  - Observation.category.coding
+  - Observation.category.coding.system
+  - Observation.category.coding.code
+  - Observation.code
+  - Observation.code.coding
+  - Observation.code.coding.system
+  - Observation.code.coding.code
+  - Observation.subject
+  - Observation.effective[x]
+  - Observation.value[x].value
+  - Observation.value[x].unit
+  - Observation.value[x].system
+  - Observation.value[x].code
+  - Observation.component.code
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/observation-status
+    :path: status
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/quantity-comparator
+    :path: value.comparator
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/ucum-bodylength
+    :path: value.code
+  :references:
+  - :path: Observation.basedOn
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/NutritionOrder|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - :path: Observation.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/MedicationAdministration|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationDispense|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationStatement|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Immunization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+  - :path: Observation.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Observation.focus
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  - :path: Observation.encounter
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: Observation.performer
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/CareTeam|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - :path: Observation.specimen
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+  - :path: Observation.device
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceMetric|4.0.1
+  - :path: Observation.hasMember
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  - :path: Observation.derivedFrom
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Media|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  :delayed_references:
+  - :path: encounter
+    :resources:
+    - Encounter
+- :name: fiji_vital_heart_rate
+  :class_name: FijiVitalHeartRateSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Observation
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-heart-rate
+  :profile_name: Heart Rate Vitals - Fiji
+  :profile_version: 0.9.1
+  :title: Observation Heart Rate Vitals - Fiji
+  :short_description: Verify support for the server capabilities required by the Heart
+    Rate Vitals - Fiji.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: *3
+  :revincludes: *4
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: Observation.value[x]:valueQuantity
+      :slice_name: valueQuantity
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Quantity
+    - :slice_id: Observation.category:VSCat
+      :slice_name: VSCat
+      :path: category
+      :discriminator:
+        :type: value
+        :values:
+        - :path: coding.code
+          :value: vital-signs
+        - :path: coding.system
+          :value: http://terminology.hl7.org/CodeSystem/observation-category
+    :elements:
+    - :path: status
+    - :path: category
+    - :path: category:VSCat.coding
+    - :path: category:VSCat.coding.system
+      :fixed_value: http://terminology.hl7.org/CodeSystem/observation-category
+    - :path: category:VSCat.coding.code
+      :fixed_value: vital-signs
+    - :path: code
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: effective[x]
+    - :path: value[x]
+    - :path: value[x]:valueQuantity.value
+    - :path: value[x]:valueQuantity.unit
+    - :path: value[x]:valueQuantity.system
+      :fixed_value: http://unitsofmeasure.org
+    - :path: value[x]:valueQuantity.code
+      :fixed_value: "/min"
+    - :path: dataAbsentReason
+    - :path: component
+    - :path: component.code
+    - :path: component.value[x]
+    - :path: component.dataAbsentReason
+  :mandatory_elements:
+  - Observation.extension.url
+  - Observation.extension.value[x]
+  - Observation.status
+  - Observation.category
+  - Observation.category.coding
+  - Observation.category.coding.system
+  - Observation.category.coding.code
+  - Observation.code
+  - Observation.code.coding
+  - Observation.code.coding.system
+  - Observation.code.coding.code
+  - Observation.subject
+  - Observation.effective[x]
+  - Observation.value[x].value
+  - Observation.value[x].unit
+  - Observation.value[x].system
+  - Observation.value[x].code
+  - Observation.component.code
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/observation-status
+    :path: status
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/quantity-comparator
+    :path: value.comparator
+  :references:
+  - :path: Observation.basedOn
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/NutritionOrder|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - :path: Observation.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/MedicationAdministration|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationDispense|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationStatement|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Immunization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+  - :path: Observation.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Observation.focus
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  - :path: Observation.encounter
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: Observation.performer
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/CareTeam|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - :path: Observation.specimen
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+  - :path: Observation.device
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceMetric|4.0.1
+  - :path: Observation.hasMember
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  - :path: Observation.derivedFrom
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Media|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  :delayed_references:
+  - :path: encounter
+    :resources:
+    - Encounter
+- :name: fiji_vital_height
+  :class_name: FijiVitalHeightSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Observation
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-height
+  :profile_name: Height Vitals - Fiji
+  :profile_version: 0.9.1
+  :title: Observation Height Vitals - Fiji
+  :short_description: Verify support for the server capabilities required by the Height
+    Vitals - Fiji.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: *3
+  :revincludes: *4
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: Observation.value[x]:valueQuantity
+      :slice_name: valueQuantity
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Quantity
+    - :slice_id: Observation.category:VSCat
+      :slice_name: VSCat
+      :path: category
+      :discriminator:
+        :type: value
+        :values:
+        - :path: coding.code
+          :value: vital-signs
+        - :path: coding.system
+          :value: http://terminology.hl7.org/CodeSystem/observation-category
+    :elements:
+    - :path: status
+    - :path: category
+    - :path: category:VSCat.coding
+    - :path: category:VSCat.coding.system
+      :fixed_value: http://terminology.hl7.org/CodeSystem/observation-category
+    - :path: category:VSCat.coding.code
+      :fixed_value: vital-signs
+    - :path: code
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: effective[x]
+    - :path: value[x]
+    - :path: value[x]:valueQuantity.value
+    - :path: value[x]:valueQuantity.unit
+    - :path: value[x]:valueQuantity.system
+      :fixed_value: http://unitsofmeasure.org
+    - :path: value[x]:valueQuantity.code
+    - :path: dataAbsentReason
+    - :path: component
+    - :path: component.code
+    - :path: component.value[x]
+    - :path: component.dataAbsentReason
+  :mandatory_elements:
+  - Observation.extension.url
+  - Observation.extension.value[x]
+  - Observation.status
+  - Observation.category
+  - Observation.category.coding
+  - Observation.category.coding.system
+  - Observation.category.coding.code
+  - Observation.code
+  - Observation.code.coding
+  - Observation.code.coding.system
+  - Observation.code.coding.code
+  - Observation.subject
+  - Observation.effective[x]
+  - Observation.value[x].value
+  - Observation.value[x].unit
+  - Observation.value[x].system
+  - Observation.value[x].code
+  - Observation.component.code
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/observation-status
+    :path: status
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/quantity-comparator
+    :path: value.comparator
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/ucum-bodylength
+    :path: value.code
+  :references:
+  - :path: Observation.basedOn
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/NutritionOrder|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - :path: Observation.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/MedicationAdministration|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationDispense|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationStatement|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Immunization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+  - :path: Observation.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Observation.focus
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  - :path: Observation.encounter
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: Observation.performer
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/CareTeam|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - :path: Observation.specimen
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+  - :path: Observation.device
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-device
+    :resource_types:
+    - Device
+  - :path: Observation.hasMember
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  - :path: Observation.derivedFrom
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Media|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  :delayed_references:
+  - :path: encounter
+    :resources:
+    - Encounter
+  - :path: device
+    :resources:
+    - Device
+- :name: fiji_vital_oxygen_saturation
+  :class_name: FijiVitalOxygenSaturationSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Observation
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-oxygen-saturation
+  :profile_name: Oxygen Saturation Vitals - Fiji
+  :profile_version: 0.9.1
+  :title: Observation Oxygen Saturation Vitals - Fiji
+  :short_description: Verify support for the server capabilities required by the Oxygen
+    Saturation Vitals - Fiji.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: *3
+  :revincludes: *4
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: Observation.value[x]:valueQuantity
+      :slice_name: valueQuantity
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Quantity
+    - :slice_id: Observation.category:VSCat
+      :slice_name: VSCat
+      :path: category
+      :discriminator:
+        :type: value
+        :values:
+        - :path: coding.code
+          :value: vital-signs
+        - :path: coding.system
+          :value: http://terminology.hl7.org/CodeSystem/observation-category
+    :elements:
+    - :path: status
+    - :path: category
+    - :path: category:VSCat.coding
+    - :path: category:VSCat.coding.system
+      :fixed_value: http://terminology.hl7.org/CodeSystem/observation-category
+    - :path: category:VSCat.coding.code
+      :fixed_value: vital-signs
+    - :path: code
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: effective[x]
+    - :path: value[x]
+    - :path: value[x]:valueQuantity.value
+    - :path: value[x]:valueQuantity.unit
+    - :path: value[x]:valueQuantity.system
+      :fixed_value: http://unitsofmeasure.org
+    - :path: value[x]:valueQuantity.code
+      :fixed_value: "%"
+    - :path: dataAbsentReason
+    - :path: component
+    - :path: component.code
+    - :path: component.value[x]
+    - :path: component.dataAbsentReason
+  :mandatory_elements:
+  - Observation.extension.url
+  - Observation.extension.value[x]
+  - Observation.status
+  - Observation.category
+  - Observation.category.coding
+  - Observation.category.coding.system
+  - Observation.category.coding.code
+  - Observation.code
+  - Observation.code.coding
+  - Observation.code.coding.system
+  - Observation.code.coding.code
+  - Observation.subject
+  - Observation.effective[x]
+  - Observation.value[x].value
+  - Observation.value[x].unit
+  - Observation.value[x].system
+  - Observation.value[x].code
+  - Observation.component.code
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/observation-status
+    :path: status
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/quantity-comparator
+    :path: value.comparator
+  :references:
+  - :path: Observation.basedOn
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/NutritionOrder|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - :path: Observation.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/MedicationAdministration|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationDispense|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationStatement|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Immunization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+  - :path: Observation.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Observation.focus
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  - :path: Observation.encounter
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: Observation.performer
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/CareTeam|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - :path: Observation.specimen
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+  - :path: Observation.device
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-device
+    :resource_types:
+    - Device
+  - :path: Observation.hasMember
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  - :path: Observation.derivedFrom
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Media|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  :delayed_references:
+  - :path: encounter
+    :resources:
+    - Encounter
+  - :path: device
+    :resources:
+    - Device
+- :name: fiji_vital_respiratory_rate
+  :class_name: FijiVitalRespiratoryRateSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Observation
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-respiratory-rate
+  :profile_name: Respiratory Rate Vitals - Fiji
+  :profile_version: 0.9.1
+  :title: Observation Respiratory Rate Vitals - Fiji
+  :short_description: Verify support for the server capabilities required by the Respiratory
+    Rate Vitals - Fiji.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: *3
+  :revincludes: *4
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: Observation.value[x]:valueQuantity
+      :slice_name: valueQuantity
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Quantity
+    - :slice_id: Observation.category:VSCat
+      :slice_name: VSCat
+      :path: category
+      :discriminator:
+        :type: value
+        :values:
+        - :path: coding.code
+          :value: vital-signs
+        - :path: coding.system
+          :value: http://terminology.hl7.org/CodeSystem/observation-category
+    :elements:
+    - :path: status
+    - :path: category
+    - :path: category:VSCat.coding
+    - :path: category:VSCat.coding.system
+      :fixed_value: http://terminology.hl7.org/CodeSystem/observation-category
+    - :path: category:VSCat.coding.code
+      :fixed_value: vital-signs
+    - :path: code
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: effective[x]
+    - :path: value[x]
+    - :path: value[x]:valueQuantity.value
+    - :path: value[x]:valueQuantity.unit
+    - :path: value[x]:valueQuantity.system
+      :fixed_value: http://unitsofmeasure.org
+    - :path: value[x]:valueQuantity.code
+      :fixed_value: "/min"
+    - :path: dataAbsentReason
+    - :path: component
+    - :path: component.code
+    - :path: component.value[x]
+    - :path: component.dataAbsentReason
+  :mandatory_elements:
+  - Observation.extension.url
+  - Observation.extension.value[x]
+  - Observation.status
+  - Observation.category
+  - Observation.category.coding
+  - Observation.category.coding.system
+  - Observation.category.coding.code
+  - Observation.code
+  - Observation.code.coding
+  - Observation.code.coding.system
+  - Observation.code.coding.code
+  - Observation.subject
+  - Observation.effective[x]
+  - Observation.value[x].value
+  - Observation.value[x].unit
+  - Observation.value[x].system
+  - Observation.value[x].code
+  - Observation.component.code
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/observation-status
+    :path: status
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/quantity-comparator
+    :path: value.comparator
+  :references:
+  - :path: Observation.basedOn
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/NutritionOrder|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - :path: Observation.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/MedicationAdministration|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationDispense|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationStatement|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Immunization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+  - :path: Observation.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Observation.focus
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  - :path: Observation.encounter
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: Observation.performer
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/CareTeam|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - :path: Observation.specimen
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+  - :path: Observation.device
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceMetric|4.0.1
+  - :path: Observation.hasMember
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  - :path: Observation.derivedFrom
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Media|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  :delayed_references:
+  - :path: encounter
+    :resources:
+    - Encounter
+- :name: fiji_vital_weight
+  :class_name: FijiVitalWeightSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Observation
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-weight
+  :profile_name: Weight Vitals - Fiji
+  :profile_version: 0.9.1
+  :title: Observation Weight Vitals - Fiji
+  :short_description: Verify support for the server capabilities required by the Weight
+    Vitals - Fiji.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: *3
+  :revincludes: *4
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: Observation.value[x]:valueQuantity
+      :slice_name: valueQuantity
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Quantity
+    - :slice_id: Observation.category:VSCat
+      :slice_name: VSCat
+      :path: category
+      :discriminator:
+        :type: value
+        :values:
+        - :path: coding.code
+          :value: vital-signs
+        - :path: coding.system
+          :value: http://terminology.hl7.org/CodeSystem/observation-category
+    :elements:
+    - :path: status
+    - :path: category
+    - :path: category:VSCat.coding
+    - :path: category:VSCat.coding.system
+      :fixed_value: http://terminology.hl7.org/CodeSystem/observation-category
+    - :path: category:VSCat.coding.code
+      :fixed_value: vital-signs
+    - :path: code
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: effective[x]
+    - :path: value[x]
+    - :path: value[x]:valueQuantity.value
+    - :path: value[x]:valueQuantity.unit
+    - :path: value[x]:valueQuantity.system
+      :fixed_value: http://unitsofmeasure.org
+    - :path: value[x]:valueQuantity.code
+    - :path: dataAbsentReason
+    - :path: component
+    - :path: component.code
+    - :path: component.value[x]
+    - :path: component.dataAbsentReason
+  :mandatory_elements:
+  - Observation.status
+  - Observation.category
+  - Observation.category.coding
+  - Observation.category.coding.system
+  - Observation.category.coding.code
+  - Observation.code
+  - Observation.code.coding
+  - Observation.code.coding.system
+  - Observation.code.coding.code
+  - Observation.subject
+  - Observation.effective[x]
+  - Observation.value[x].value
+  - Observation.value[x].unit
+  - Observation.value[x].system
+  - Observation.value[x].code
+  - Observation.component.code
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/observation-status
+    :path: status
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/quantity-comparator
+    :path: value.comparator
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/ucum-bodyweight
+    :path: value.code
+  :references:
+  - :path: Observation.basedOn
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DeviceRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/NutritionOrder|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - :path: Observation.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/MedicationAdministration|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationDispense|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationStatement|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Immunization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+  - :path: Observation.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Observation.focus
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  - :path: Observation.encounter
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: Observation.performer
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/CareTeam|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - :path: Observation.specimen
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+  - :path: Observation.device
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-device
+    :resource_types:
+    - Device
+  - :path: Observation.hasMember
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  - :path: Observation.derivedFrom
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Media|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/vitalsigns|4.0.1
+  :delayed_references:
+  - :path: encounter
+    :resources:
+    - Encounter
+  - :path: device
+    :resources:
+    - Device
+- :name: fiji_service_request
+  :class_name: FijiServiceRequestSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: ServiceRequest
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-service-request
+  :profile_name: Fiji Healthcare Service Request
+  :profile_version: 0.9.1
+  :title: Fiji Healthcare Service Request
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Healthcare Service Request.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices: []
+    :elements:
+    - :path: identifier
+    - :path: status
+    - :path: intent
+    - :path: category
+    - :path: code
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: note
+  :mandatory_elements:
+  - ServiceRequest.identifier
+  - ServiceRequest.status
+  - ServiceRequest.intent
+  - ServiceRequest.subject
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/request-status
+    :path: status
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/request-intent
+    :path: intent
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/request-priority
+    :path: priority
+  :references:
+  - :path: ServiceRequest.basedOn
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+  - :path: ServiceRequest.replaces
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - :path: ServiceRequest.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: ServiceRequest.encounter
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Encounter|4.0.1
+  - :path: ServiceRequest.requester
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+  - :path: ServiceRequest.performer
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/CareTeam|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/HealthcareService|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - :path: ServiceRequest.locationReference
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Location|4.0.1
+  - :path: ServiceRequest.reasonReference
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Condition|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Observation|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DiagnosticReport|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+  - :path: ServiceRequest.insurance
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Coverage|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ClaimResponse|4.0.1
+  - :path: ServiceRequest.supportingInfo
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  - :path: ServiceRequest.specimen
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+  - :path: ServiceRequest.relevantHistory
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Provenance|4.0.1
+  :delayed_references: []
+- :name: fiji_specimen
+  :class_name: FijiSpecimenSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Specimen
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-specimen
+  :profile_name: Fiji Specimen
+  :profile_version: 0.9.1
+  :title: Fiji Specimen
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Specimen.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices: []
+    :elements:
+    - :path: type
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  :mandatory_elements:
+  - Specimen.type
+  - Specimen.subject
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/specimen-status
+    :path: status
+  :references:
+  - :path: Specimen.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: Specimen.parent
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+  - :path: Specimen.request
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - :path: Specimen.collection.collector
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+  - :path: Specimen.processing.additive
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Substance|4.0.1
+  :delayed_references: []
+- :name: fiji_medication_request
+  :class_name: FijiMedicationRequestSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: MedicationRequest
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication-request
+  :profile_name: Fiji Medication Request
+  :profile_version: 0.9.1
+  :title: Fiji Medication Request
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Medication Request.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: MedicationRequest.medication[x]:medicationCodeableConcept
+      :slice_name: medicationCodeableConcept
+      :path: medication[x]
+      :discriminator:
+        :type: type
+        :code: CodeableConcept
+    - :slice_id: MedicationRequest.medication[x]:medicationReference
+      :slice_name: medicationReference
+      :path: medication[x]
+      :discriminator:
+        :type: type
+        :code: Reference
+    :elements:
+    - :path: status
+    - :path: intent
+    - :path: medication[x]
+      :types:
+      - Reference
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: encounter
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    - :path: authoredOn
+    - :path: requester
+      :types:
+      - Reference
+    - :path: reasonCode
+    - :path: reasonReference
+      :types:
+      - Reference
+    - :path: dosageInstruction
+    - :path: dosageInstruction.text
+  :mandatory_elements:
+  - MedicationRequest.status
+  - MedicationRequest.intent
+  - MedicationRequest.medication[x]
+  - MedicationRequest.subject
+  - MedicationRequest.authoredOn
+  - MedicationRequest.requester
+  - MedicationRequest.substitution.allowed[x]
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/medicationrequest-status
+    :path: status
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/medicationrequest-intent
+    :path: intent
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/request-priority
+    :path: priority
+  :references:
+  - :path: MedicationRequest.medication[x]
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication
+    :resource_types:
+    - Medication
+  - :path: MedicationRequest.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: MedicationRequest.encounter
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: MedicationRequest.supportingInformation
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  - :path: MedicationRequest.requester
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+    :resource_types:
+    - Practitioner
+    - PractitionerRole
+    - Organization
+  - :path: MedicationRequest.performer
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/CareTeam|4.0.1
+  - :path: MedicationRequest.recorder
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+  - :path: MedicationRequest.reasonReference
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-condition
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-diagnostic-observation
+    :resource_types:
+    - Condition
+    - Observation
+  - :path: MedicationRequest.basedOn
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation|4.0.1
+  - :path: MedicationRequest.insurance
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Coverage|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/ClaimResponse|4.0.1
+  - :path: MedicationRequest.dispenseRequest.performer
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - :path: MedicationRequest.priorPrescription
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+  - :path: MedicationRequest.detectedIssue
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DetectedIssue|4.0.1
+  - :path: MedicationRequest.eventHistory
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Provenance|4.0.1
+  :delayed_references:
+  - :path: encounter
+    :resources:
+    - Encounter
+  - :path: requester
+    :resources:
+    - Practitioner
+    - PractitionerRole
+    - Organization
+  - :path: reasonReference
+    :resources:
+    - Condition
+    - Observation
+    - Observation
+- :name: fiji_medication_dispense
+  :class_name: FijiMedicationDispenseSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: MedicationDispense
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication-dispense
+  :profile_name: Fiji Medication Dispense
+  :profile_version: 0.9.1
+  :title: Fiji Medication Dispense
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Medication Dispense.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices:
+    - :slice_id: MedicationDispense.medication[x]:medicationCodeableConcept
+      :slice_name: medicationCodeableConcept
+      :path: medication[x]
+      :discriminator:
+        :type: type
+        :code: CodeableConcept
+    - :slice_id: MedicationDispense.medication[x]:medicationReference
+      :slice_name: medicationReference
+      :path: medication[x]
+      :discriminator:
+        :type: type
+        :code: Reference
+    - :slice_id: MedicationDispense.identifier:mSupplyDispenseId
+      :slice_name: mSupplyDispenseId
+      :path: identifier
+      :discriminator:
+        :type: value
+        :values:
+        - :path: system
+          :value: http://fhir.health.gov.fj/identifier/msupply-dispense
+    :elements:
+    - :path: identifier
+    - :path: identifier.use
+    - :path: identifier.system
+    - :path: identifier.value
+    - :path: status
+    - :path: medication[x]
+      :types:
+      - Reference
+    - :path: subject
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    - :path: context
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    - :path: performer
+    - :path: performer.actor
+      :types:
+      - Reference
+    - :path: authorizingPrescription
+      :types:
+      - Reference
+      :target_profiles:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication-request
+    - :path: quantity
+    - :path: daysSupply
+    - :path: whenPrepared
+    - :path: whenHandedOver
+    - :path: dosageInstruction
+    - :path: dosageInstruction.text
+  :mandatory_elements:
+  - MedicationDispense.identifier
+  - MedicationDispense.identifier.system
+  - MedicationDispense.identifier.value
+  - MedicationDispense.status
+  - MedicationDispense.medication[x]
+  - MedicationDispense.subject
+  - MedicationDispense.performer
+  - MedicationDispense.performer.actor
+  - MedicationDispense.authorizingPrescription
+  - MedicationDispense.quantity
+  - MedicationDispense.whenHandedOver
+  - MedicationDispense.substitution.wasSubstituted
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/identifier-use
+    :path: identifier.use
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/identifier-use
+    :path: identifier.use
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/medicationdispense-status
+    :path: status
+  :references:
+  - :path: MedicationDispense.identifier.assigner
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - :path: MedicationDispense.identifier.assigner
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - :path: MedicationDispense.partOf
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+  - :path: MedicationDispense.medication[x]
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication
+    :resource_types:
+    - Medication
+  - :path: MedicationDispense.subject
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    :resource_types:
+    - Patient
+  - :path: MedicationDispense.context
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    :resource_types:
+    - Encounter
+  - :path: MedicationDispense.supportingInformation
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+  - :path: MedicationDispense.performer.actor
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+    :resource_types:
+    - Practitioner
+    - PractitionerRole
+    - Organization
+  - :path: MedicationDispense.location
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-location
+    :resource_types:
+    - Location
+  - :path: MedicationDispense.authorizingPrescription
+    :profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication-request
+    :resource_types:
+    - MedicationRequest
+  - :path: MedicationDispense.destination
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Location|4.0.1
+  - :path: MedicationDispense.receiver
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+  - :path: MedicationDispense.substitution.responsibleParty
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+    - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+  - :path: MedicationDispense.detectedIssue
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DetectedIssue|4.0.1
+  - :path: MedicationDispense.eventHistory
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Provenance|4.0.1
+  :delayed_references:
+  - :path: context
+    :resources:
+    - Encounter
+  - :path: performer.actor
+    :resources:
+    - Practitioner
+    - PractitionerRole
+    - Organization
+  - :path: location
+    :resources:
+    - Location
+  - :path: authorizingPrescription
+    :resources:
+    - MedicationRequest
+- :name: fiji_device
+  :class_name: FijiDeviceSequence
+  :version: v0.9.1-ci-build
+  :reformatted_version: v091_ci_build
+  :resource: Device
+  :profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-device
+  :profile_name: Fiji Healthcare Device
+  :profile_version: 0.9.1
+  :title: Fiji Healthcare Device
+  :short_description: Verify support for the server capabilities required by the Fiji
+    Healthcare Device.
+  :interactions:
+  - :code: read
+    :expectation: SHALL
+  :operations: []
+  :searches: []
+  :search_definitions: {}
+  :include_params: []
+  :revincludes: []
+  :required_concepts: []
+  :must_supports:
+    :extensions: []
+    :slices: []
+    :elements:
+    - :path: deviceName
+  :mandatory_elements:
+  - Device.deviceName.name
+  - Device.deviceName.type
+  - Device.specialization.systemType
+  - Device.version.value
+  - Device.property.type
+  :bindings:
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/udi-entry-type
+    :path: udiCarrier.entryType
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/device-status
+    :path: status
+  - :type: code
+    :strength: required
+    :system: http://hl7.org/fhir/ValueSet/device-nametype
+    :path: deviceName.type
+  :references:
+  - :path: Device.definition
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/DeviceDefinition|4.0.1
+  - :path: Device.patient
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+  - :path: Device.owner
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - :path: Device.location
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Location|4.0.1
+  - :path: Device.parent
+    :profiles:
+    - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+  :delayed_references: []

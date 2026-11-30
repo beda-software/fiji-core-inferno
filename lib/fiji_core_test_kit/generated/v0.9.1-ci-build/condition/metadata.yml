@@ -1,0 +1,92 @@
+---
+:name: fiji_condition
+:class_name: FijiConditionSequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: Condition
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-condition
+:profile_name: Fiji Condition
+:profile_version: 0.9.1
+:title: Fiji Condition
+:short_description: Verify support for the server capabilities required by the Fiji
+  Condition.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts:
+- clinicalStatus
+- verificationStatus
+:must_supports:
+  :extensions: []
+  :slices:
+  - :slice_id: Condition.onset[x]:onsetDateTime
+    :slice_name: onsetDateTime
+    :path: onset[x]
+    :discriminator:
+      :type: type
+      :code: DateTime
+  :elements:
+  - :path: clinicalStatus
+  - :path: verificationStatus
+  - :path: category
+  - :path: severity
+  - :path: abatement[x]
+  - :path: note
+:mandatory_elements:
+- Condition.clinicalStatus
+- Condition.category
+- Condition.code
+- Condition.subject
+:bindings:
+- :type: CodeableConcept
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/condition-clinical
+  :path: clinicalStatus
+- :type: CodeableConcept
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/condition-ver-status
+  :path: verificationStatus
+:references:
+- :path: Condition.subject
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  :resource_types:
+  - Patient
+- :path: Condition.encounter
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Encounter|4.0.1
+- :path: Condition.recorder
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+- :path: Condition.asserter
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+- :path: Condition.stage.assessment
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/ClinicalImpression|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/DiagnosticReport|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Observation|4.0.1
+- :path: Condition.evidence.detail
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+:tests:
+- :id: fiji_core_v091_ci_build_condition_read_test
+  :file_name: condition_read_test.rb
+- :id: fiji_core_v091_ci_build_condition_validation_test
+  :file_name: condition_validation_test.rb
+- :id: fiji_core_v091_ci_build_condition_must_support_test
+  :file_name: condition_must_support_test.rb
+:id: fiji_core_v091_ci_build_condition
+:file_name: condition_group.rb
+:delayed_references: []

@@ -1,0 +1,110 @@
+---
+:name: fiji_practitioner
+:class_name: FijiPractitionerSequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: Practitioner
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+:profile_name: Fiji Practitioner
+:profile_version: 0.9.1
+:title: Fiji Practitioner
+:short_description: Verify support for the server capabilities required by the Fiji
+  Practitioner.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts: []
+:must_supports:
+  :extensions: []
+  :slices:
+  - :slice_id: Practitioner.identifier:medicalRegistrationNumber
+    :slice_name: medicalRegistrationNumber
+    :path: identifier
+    :discriminator:
+      :type: value
+      :values:
+      - :path: system
+        :value:
+  :elements:
+  - :path: identifier
+  - :path: gender
+:mandatory_elements:
+- Practitioner.identifier
+- Practitioner.identifier.system
+- Practitioner.identifier.value
+- Practitioner.name
+- Practitioner.name.use
+- Practitioner.qualification.code
+:bindings:
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/identifier-use
+  :path: identifier.use
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/administrative-gender
+  :path: gender
+- :type: CodeableConcept
+  :strength: extensible
+  :system: https://core.fhir.health.gov.fj/ValueSet/fiji-yasana
+  :path: value
+  :extensions:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+  - yasana
+- :type: CodeableConcept
+  :strength: extensible
+  :system: https://core.fhir.health.gov.fj/ValueSet/fiji-tikina
+  :path: value
+  :extensions:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+  - tikina
+- :type: CodeableConcept
+  :strength: extensible
+  :system: https://core.fhir.health.gov.fj/ValueSet/fiji-korodina
+  :path: value
+  :extensions:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+  - korodina
+- :type: CodeableConcept
+  :strength: extensible
+  :system: https://core.fhir.health.gov.fj/ValueSet/fiji-yavusa
+  :path: value
+  :extensions:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+  - yavusa
+- :type: CodeableConcept
+  :strength: extensible
+  :system: https://core.fhir.health.gov.fj/ValueSet/fiji-mataqali
+  :path: value
+  :extensions:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+  - mataqali
+- :type: CodeableConcept
+  :strength: extensible
+  :system: https://core.fhir.health.gov.fj/ValueSet/fiji-tokatoka
+  :path: value
+  :extensions:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+  - tokatoka
+:references:
+- :path: Practitioner.identifier.assigner
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+- :path: Practitioner.qualification.issuer
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+:tests:
+- :id: fiji_core_v091_ci_build_practitioner_read_test
+  :file_name: practitioner_read_test.rb
+- :id: fiji_core_v091_ci_build_practitioner_validation_test
+  :file_name: practitioner_validation_test.rb
+- :id: fiji_core_v091_ci_build_practitioner_must_support_test
+  :file_name: practitioner_must_support_test.rb
+:id: fiji_core_v091_ci_build_practitioner
+:file_name: practitioner_group.rb
+:delayed_references: []

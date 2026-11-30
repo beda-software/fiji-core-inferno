@@ -1,0 +1,73 @@
+---
+:name: fiji_practitioner_role
+:class_name: FijiPractitionerRoleSequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: PractitionerRole
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+:profile_name: Fiji Practitioner Role
+:profile_version: 0.9.1
+:title: Fiji Practitioner Role
+:short_description: Verify support for the server capabilities required by the Fiji
+  Practitioner Role.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts: []
+:must_supports:
+  :extensions: []
+  :slices: []
+  :elements: []
+:mandatory_elements:
+- PractitionerRole.practitioner
+- PractitionerRole.organization
+- PractitionerRole.code
+- PractitionerRole.notAvailable.description
+:bindings:
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/days-of-week
+  :path: availableTime.daysOfWeek
+:references:
+- :path: PractitionerRole.practitioner
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+  :resource_types:
+  - Practitioner
+- :path: PractitionerRole.organization
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+  :resource_types:
+  - Organization
+- :path: PractitionerRole.location
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Location|4.0.1
+- :path: PractitionerRole.healthcareService
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/HealthcareService|4.0.1
+- :path: PractitionerRole.endpoint
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Endpoint|4.0.1
+:tests:
+- :id: fiji_core_v091_ci_build_practitioner_role_read_test
+  :file_name: practitioner_role_read_test.rb
+- :id: fiji_core_v091_ci_build_practitioner_role_validation_test
+  :file_name: practitioner_role_validation_test.rb
+- :id: fiji_core_v091_ci_build_practitioner_role_must_support_test
+  :file_name: practitioner_role_must_support_test.rb
+:id: fiji_core_v091_ci_build_practitioner_role
+:file_name: practitioner_role_group.rb
+:delayed_references:
+- :path: practitioner
+  :resources:
+  - Practitioner
+- :path: organization
+  :resources:
+  - Organization
+  - Organization

@@ -1,0 +1,191 @@
+---
+:name: fiji_patient
+:class_name: FijiPatientSequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: Patient
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+:profile_name: Fiji Patient
+:profile_version: 0.9.1
+:title: Fiji Patient
+:short_description: Verify support for the server capabilities required by the Fiji
+  Patient.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts:
+- extension.extension.valueCodeableConcept
+:must_supports:
+  :extensions:
+  - :id: Patient.birthDate.extension:birthDateVerified
+    :url: https://core.fhir.health.gov.fj/StructureDefinition/birthdate-verified-indicator
+  :slices:
+  - :slice_id: Patient.identifier:nationalHealthNumber
+    :slice_name: nationalHealthNumber
+    :path: identifier
+    :discriminator:
+      :type: value
+      :values:
+      - :path: system
+        :value: http://fhir.health.gov.fj/identifier/national-health-number
+  :elements:
+  - :path: identifier.system
+  - :path: identifier.value
+  - :path: gender
+  - :path: birthDate
+:mandatory_elements:
+- Patient.extension.extension.url
+- Patient.extension.extension.value[x]
+- Patient.extension.url
+- Patient.identifier
+- Patient.identifier.system
+- Patient.identifier.value
+- Patient.name
+- Patient.communication.language
+- Patient.link.other
+- Patient.link.type
+:bindings:
+- :type: CodeableConcept
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/iso3166-1-2
+  :path: extension.extension.value
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/identifier-use
+  :path: identifier.use
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/identifier-use
+  :path: identifier.use
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/administrative-gender
+  :path: gender
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/administrative-gender
+  :path: contact.gender
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/link-type
+  :path: link.type
+- :type: CodeableConcept
+  :strength: extensible
+  :system: https://core.fhir.health.gov.fj/ValueSet/fiji-yasana
+  :path: value
+  :extensions:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+  - yasana
+- :type: CodeableConcept
+  :strength: extensible
+  :system: https://core.fhir.health.gov.fj/ValueSet/fiji-tikina
+  :path: value
+  :extensions:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+  - tikina
+- :type: CodeableConcept
+  :strength: extensible
+  :system: https://core.fhir.health.gov.fj/ValueSet/fiji-korodina
+  :path: value
+  :extensions:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+  - korodina
+- :type: CodeableConcept
+  :strength: extensible
+  :system: https://core.fhir.health.gov.fj/ValueSet/fiji-yavusa
+  :path: value
+  :extensions:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+  - yavusa
+- :type: CodeableConcept
+  :strength: extensible
+  :system: https://core.fhir.health.gov.fj/ValueSet/fiji-mataqali
+  :path: value
+  :extensions:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+  - mataqali
+- :type: CodeableConcept
+  :strength: extensible
+  :system: https://core.fhir.health.gov.fj/ValueSet/fiji-tokatoka
+  :path: value
+  :extensions:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+  - tokatoka
+- :type: CodeableConcept
+  :strength: extensible
+  :system: https://core.fhir.health.gov.fj/ValueSet/fiji-occupation
+  :path: value
+  :extensions:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient-occupation
+- :type: CodeableConcept
+  :strength: extensible
+  :system: https://core.fhir.health.gov.fj/ValueSet/fiji-ethnicity
+  :path: value
+  :extensions:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient-ethnicity
+:references:
+- :path: Patient.identifier.assigner
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+- :path: Patient.identifier.assigner
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+- :path: Patient.contact.organization
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+- :path: Patient.generalPractitioner
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+- :path: Patient.generalPractitioner
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+  - http://hl7.org/fhir/StructureDefinition/Practitioner
+  :resource_types:
+  - Practitioner
+- :path: Patient.generalPractitioner
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+  - http://hl7.org/fhir/StructureDefinition/PractitionerRole
+  :resource_types:
+  - PractitionerRole
+- :path: Patient.managingOrganization
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+  :resource_types:
+  - Organization
+- :path: Patient.link.other
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-related-person
+  :resource_types:
+  - Patient
+  - RelatedPerson
+:tests:
+- :id: fiji_core_v091_ci_build_patient_read_test
+  :file_name: patient_read_test.rb
+- :id: fiji_core_v091_ci_build_patient_validation_test
+  :file_name: patient_validation_test.rb
+- :id: fiji_core_v091_ci_build_patient_must_support_test
+  :file_name: patient_must_support_test.rb
+:id: fiji_core_v091_ci_build_patient
+:file_name: patient_group.rb
+:delayed_references:
+- :path: generalPractitioner
+  :resources:
+  - Practitioner
+- :path: generalPractitioner
+  :resources:
+  - PractitionerRole
+- :path: managingOrganization
+  :resources:
+  - Organization
+- :path: link.other
+  :resources:
+  - RelatedPerson

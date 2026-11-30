@@ -1,0 +1,123 @@
+---
+:name: fiji_service_request
+:class_name: FijiServiceRequestSequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: ServiceRequest
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-service-request
+:profile_name: Fiji Healthcare Service Request
+:profile_version: 0.9.1
+:title: Fiji Healthcare Service Request
+:short_description: Verify support for the server capabilities required by the Fiji
+  Healthcare Service Request.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts: []
+:must_supports:
+  :extensions: []
+  :slices: []
+  :elements:
+  - :path: identifier
+  - :path: status
+  - :path: intent
+  - :path: category
+  - :path: code
+  - :path: subject
+    :types:
+    - Reference
+    :target_profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  - :path: note
+:mandatory_elements:
+- ServiceRequest.identifier
+- ServiceRequest.status
+- ServiceRequest.intent
+- ServiceRequest.subject
+:bindings:
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/request-status
+  :path: status
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/request-intent
+  :path: intent
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/request-priority
+  :path: priority
+:references:
+- :path: ServiceRequest.basedOn
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+- :path: ServiceRequest.replaces
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+- :path: ServiceRequest.subject
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  :resource_types:
+  - Patient
+- :path: ServiceRequest.encounter
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Encounter|4.0.1
+- :path: ServiceRequest.requester
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+- :path: ServiceRequest.performer
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/CareTeam|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/HealthcareService|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+- :path: ServiceRequest.locationReference
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Location|4.0.1
+- :path: ServiceRequest.reasonReference
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Condition|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Observation|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/DiagnosticReport|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+- :path: ServiceRequest.insurance
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Coverage|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/ClaimResponse|4.0.1
+- :path: ServiceRequest.supportingInfo
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+- :path: ServiceRequest.specimen
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+- :path: ServiceRequest.relevantHistory
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Provenance|4.0.1
+:tests:
+- :id: fiji_core_v091_ci_build_service_request_read_test
+  :file_name: service_request_read_test.rb
+- :id: fiji_core_v091_ci_build_service_request_validation_test
+  :file_name: service_request_validation_test.rb
+- :id: fiji_core_v091_ci_build_service_request_must_support_test
+  :file_name: service_request_must_support_test.rb
+- :id: fiji_core_v091_ci_build_service_request_reference_resolution_test
+  :file_name: service_request_reference_resolution_test.rb
+:id: fiji_core_v091_ci_build_service_request
+:file_name: service_request_group.rb
+:delayed_references: []

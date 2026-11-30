@@ -1,0 +1,81 @@
+---
+:name: fiji_facility
+:class_name: FijiFacilitySequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: Organization
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+:profile_name: Fiji Healthcare Facility or Organization
+:profile_version: 0.9.1
+:title: Organization Fiji Healthcare Facility or
+:short_description: Verify support for the server capabilities required by the Fiji
+  Healthcare Facility or Organization.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts: []
+:must_supports:
+  :extensions: []
+  :slices:
+  - :slice_id: Organization.identifier:nationalOrganizationId
+    :slice_name: nationalOrganizationId
+    :path: identifier
+    :discriminator:
+      :type: value
+      :values:
+      - :path: system
+        :value: http://fhir.health.gov.fj/identifier/facility
+  :elements:
+  - :path: identifier
+  - :path: active
+  - :path: type
+  - :path: name
+  - :path: telecom
+  - :path: address
+  - :path: partOf
+    :types:
+    - Reference
+    :target_profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+:mandatory_elements:
+- Organization.identifier
+- Organization.identifier.system
+- Organization.identifier.value
+- Organization.name
+:bindings:
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/identifier-use
+  :path: identifier.use
+:references:
+- :path: Organization.identifier.assigner
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+- :path: Organization.partOf
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+  :resource_types:
+  - Organization
+- :path: Organization.endpoint
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Endpoint|4.0.1
+:tests:
+- :id: fiji_core_v091_ci_build_fiji_facility_read_test
+  :file_name: fiji_facility_read_test.rb
+- :id: fiji_core_v091_ci_build_fiji_facility_validation_test
+  :file_name: fiji_facility_validation_test.rb
+- :id: fiji_core_v091_ci_build_fiji_facility_must_support_test
+  :file_name: fiji_facility_must_support_test.rb
+- :id: fiji_core_v091_ci_build_fiji_facility_reference_resolution_test
+  :file_name: fiji_facility_reference_resolution_test.rb
+:id: fiji_core_v091_ci_build_fiji_facility
+:file_name: fiji_facility_group.rb
+:delayed_references:
+- :path: partOf
+  :resources:
+  - Organization

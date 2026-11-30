@@ -1,0 +1,1794 @@
+---
+:resource_ids:
+  AllergyIntolerance:
+  - FijiAllergyIntoleranceExample
+  Condition:
+  - condition-example-diabetes2
+  Device:
+  - FijiDeviceExamplePulseOximeter
+  - FijiDeviceExampleScale
+  - FijiDeviceExampleStadiometer
+  DiagnosticReport:
+  - ExampleLipidPanelReport
+  - dr-ct-head-001
+  Encounter:
+  - FijiEncounterExample
+  Immunization:
+  - FijiImmunizationReactionExample
+  - FijiTdapImmunizationExample
+  Location:
+  - FijiLocationExample
+  Medication:
+  - FijiMedicationExample
+  MedicationDispense:
+  - FijiMedicationDispenseExample
+  MedicationRequest:
+  - FijiMedicationRequestExample
+  NamingSystem:
+  - FijiEncounterIdentifier
+  - FijiMedicationDispenseIdentifier
+  - FijiNationalPatientIdentifier
+  - FijiOrganizationIdentifier
+  - FijiPractitionerMedicalRegistrationNumber
+  - FijiRISAccessionNumber
+  Observation:
+  - Example-BMI
+  - Example-BodyHeight
+  - Example-BodyWeight
+  - ExampleArterialPO2
+  - ExampleBloodPressure
+  - ExampleHDLCholesterol
+  - ExampleLDLCholesterol
+  - ExampleLipidPanel
+  - ExampleTotalCholesterol
+  - ExampleTriglycerides
+  - FijiBodyTemperatureExample
+  - FijiDiagnosticObservationChestXrayReport
+  - FijiDiagnosticObservationPleuralEffusion
+  - FijiDiagnosticObservationPulmonaryConsolidation
+  - FijiHeadCircumferenceExample
+  - FijiTdapReactionObservation
+  - HeartRateExample
+  - OxygenSaturationExample
+  - RespiratoryRateExample
+  Organization:
+  - FijiClinicExample
+  - FijiDivisionExample
+  - FijiDivisionExampleCentral
+  - FijiHospitalExample
+  - FijiMedicalAreaExample
+  - FijiNursingZoneExample
+  - FijiOrganizationExample
+  - FijiSubdivisionExample
+  - FijiSubdivisionExampleNamosi
+  Patient:
+  - FijiPatientChildExample
+  - FijiPatientExample
+  - FijiPatientExample1
+  - FijiPatientExample2
+  - FijiPatientFijiIndo
+  Practitioner:
+  - FijiPractitionerExample
+  - FijiRadiologistExample
+  PractitionerRole:
+  - FijiPractitionerRoleExample
+  Procedure:
+  - AppendectomyProcedureExample
+  RelatedPerson:
+  - FijiRelatedPersonExample
+  ServiceRequest:
+  - sr-ct-head-001
+  Specimen:
+  - ExampleLipidSpecimen
+  - FijiSpecimenExample
+:resource_body_list:
+  AllergyIntolerance:
+  - resourceType: AllergyIntolerance
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-allergy-intolerance
+    clinicalStatus:
+      coding:
+      - system: http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical
+        code: active
+    verificationStatus:
+      coding:
+      - system: http://terminology.hl7.org/CodeSystem/allergyintolerance-verification
+        code: confirmed
+    type: allergy
+    category:
+    - medication
+    criticality: high
+    code:
+      coding:
+      - system: http://snomed.info/sct
+        code: '91936005'
+        display: Allergy to penicillin
+    patient:
+      reference: Patient/FijiPatientExample
+    onsetDateTime: '2024-06-15'
+    recorder:
+      reference: Practitioner/FijiPractitionerExample
+    note:
+    - text: Patient reports a previous allergic reaction to penicillin.
+    reaction:
+    - manifestation:
+      - coding:
+        - system: http://snomed.info/sct
+          code: '39579001'
+          display: Anaphylaxis
+      severity: severe
+  Condition:
+  - resourceType: Condition
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-condition
+    clinicalStatus:
+      coding:
+      - system: http://terminology.hl7.org/CodeSystem/condition-clinical
+        code: active
+    verificationStatus:
+      coding:
+      - system: http://terminology.hl7.org/CodeSystem/condition-ver-status
+        code: confirmed
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/condition-category
+        code: encounter-diagnosis
+        display: Encounter Diagnosis
+    severity:
+      coding:
+      - system: http://snomed.info/sct
+        code: '6736007'
+        display: Moderate severity
+    code:
+      coding:
+      - system: http://snomed.info/sct
+        code: '44054006'
+        display: Type 2 diabetes mellitus
+    bodySite:
+    - coding:
+      - system: http://snomed.info/sct
+        code: '15776009'
+        display: Pancreas
+    subject:
+      reference: Patient/FijiPatientExample
+    onsetDateTime: '2024-03-15'
+    evidence:
+    - code:
+      - coding:
+        - system: http://snomed.info/sct
+          code: '444751005'
+          display: Hemoglobin A1c above reference range
+    note:
+    - text: Type 2 diabetes mellitus diagnosed following elevated blood glucose and
+        HbA1c results.
+  Device:
+  - resourceType: Device
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-device
+    deviceName:
+    - name: Pulse Oximeter
+      type: user-friendly-name
+  - resourceType: Device
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-device
+    deviceName:
+    - name: Scale
+      type: user-friendly-name
+  - resourceType: Device
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-device
+    deviceName:
+    - name: Wall mounted Stadiometer
+      type: user-friendly-name
+  DiagnosticReport:
+  - resourceType: DiagnosticReport
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-laboratory-diagnostic-report
+    identifier:
+    - value: 1234abcd
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/v2-0074
+        code: LAB
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 24331-1
+        display: Lipid 1996 panel - Serum or Plasma
+    subject:
+      reference: Patient/FijiPatientExample
+    effectiveDateTime: '2026-09-23T09:00:00+12:00'
+    issued: '2026-09-23T12:00:00+12:00'
+    result:
+    - reference: Observation/ExampleLipidPanel
+    presentedForm:
+    - contentType: application/pdf
+      language: en
+      data: JVBERi0xLjQK
+      title: Lipid Panel Report
+      creation: '2026-08-05T14:30:00+12:00'
+  - resourceType: DiagnosticReport
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-imaging-diagnostic-report
+    identifier:
+    - system: http://fhir.health.gov.fj/identifier/ris-accession-number
+      value: RIS-2026-001847
+    basedOn:
+    - reference: ServiceRequest/sr-ct-head-001
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/v2-0074
+        code: RAD
+        display: Radiology
+    - coding:
+      - system: http://dicom.nema.org/resources/ontology/DCM
+        code: CT
+        display: Computed Tomography
+    code:
+      coding:
+      - system: http://snomed.info/sct
+        code: '77477000'
+        display: Computed tomography
+    subject:
+      reference: Patient/FijiPatientExample
+    encounter:
+      reference: Encounter/FijiEncounterExample
+    effectiveDateTime: '2026-10-05T10:05:00+12:00'
+    issued: '2026-10-05T14:30:00+12:00'
+    performer:
+    - reference: Organization/FijiOrganizationExample
+    resultsInterpreter:
+    - reference: Practitioner/FijiPractitionerExample
+    presentedForm:
+    - contentType: application/pdf
+      language: en
+      data: JVBERi0xLjQK
+      title: CT Head Report
+      creation: '2026-10-05T14:30:00+12:00'
+  Encounter:
+  - resourceType: Encounter
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+    identifier:
+    - system: http://fhir.health.gov.fj/identifier/encounter
+      value: ENC-2026-000123
+    status: finished
+    class:
+      system: http://terminology.hl7.org/CodeSystem/v3-ActCode
+      code: AMB
+      display: ambulatory
+    type:
+    - coding:
+      - system: http://snomed.info/sct
+        code: '308335008'
+        display: Patient encounter procedure
+      text: Outpatient consultation
+    subject:
+      reference: Patient/FijiPatientExample
+    participant:
+    - type:
+      - coding:
+        - system: http://terminology.hl7.org/CodeSystem/v3-ParticipationType
+          code: PPRF
+          display: primary performer
+      individual:
+        reference: Practitioner/FijiPractitionerExample
+    period:
+      start: '2026-09-09T09:00:00+10:00'
+      end: '2026-09-09T09:30:00+10:00'
+    reasonCode:
+    - coding:
+      - system: http://snomed.info/sct
+        code: '386661006'
+        display: Fever
+      text: Fever
+    location:
+    - location:
+        reference: Location/FijiLocationExample
+      status: completed
+    serviceProvider:
+      reference: Organization/FijiClinicExample
+  Immunization:
+  - resourceType: Immunization
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-immunization
+    status: completed
+    vaccineCode:
+      coding:
+      - system: http://hl7.org/fhir/sid/cvx
+        code: '115'
+        display: Tdap
+    patient:
+      reference: Patient/FijiPatientExample
+    encounter:
+      reference: Encounter/FijiEncounterExample
+    occurrenceDateTime: '2026-09-07'
+    location:
+      reference: Location/FijiLocationExample
+    lotNumber: TDAP-FJ-2026-001
+    site:
+      coding:
+      - system: http://snomed.info/sct
+        code: '368208006'
+        display: Left upper arm structure
+    route:
+      coding:
+      - system: http://snomed.info/sct
+        code: '76601001'
+        display: Intramuscular injection
+    performer:
+    - actor:
+        reference: Practitioner/FijiPractitionerExample
+    reaction:
+    - date: '2026-09-08'
+      detail:
+        reference: Observation/FijiTdapReactionObservation
+  - resourceType: Immunization
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-immunization
+    status: completed
+    vaccineCode:
+      coding:
+      - system: http://hl7.org/fhir/sid/cvx
+        code: '115'
+        display: Tdap
+    patient:
+      reference: Patient/FijiPatientExample
+    encounter:
+      reference: Encounter/FijiEncounterExample
+    occurrenceDateTime: '2026-09-07'
+    location:
+      reference: Location/FijiLocationExample
+    lotNumber: TDAP-FJ-2026-001
+    site:
+      coding:
+      - system: http://snomed.info/sct
+        code: '368208006'
+        display: Left upper arm structure
+    route:
+      coding:
+      - system: http://snomed.info/sct
+        code: '76601001'
+        display: Intramuscular injection
+    performer:
+    - actor:
+        reference: Practitioner/FijiPractitionerExample
+  Location:
+  - resourceType: Location
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-location
+    status: active
+    name: Navua Community Clinic
+    mode: instance
+    address:
+      use: work
+      type: physical
+      text: Navua Community Clinic, Navua, Fiji
+      line:
+      - Main Road
+      city: Navua
+      country: Fiji
+    position:
+      longitude: 178.16723
+      latitude: -18.2146
+  Medication:
+  - resourceType: Medication
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication
+    status: inactive
+  MedicationDispense:
+  - resourceType: MedicationDispense
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication-dispense
+    identifier:
+    - system: http://fhir.health.gov.fj/identifier/msupply-dispense
+      value: MSD-2026-000123
+    status: completed
+    medicationCodeableConcept:
+      coding:
+      - system: http://snomed.info/sct
+        code: '27658006'
+        display: Amoxicillin-containing product
+    subject:
+      reference: Patient/FijiPatientExample
+    performer:
+    - actor:
+        reference: Practitioner/FijiPractitionerExample
+    authorizingPrescription:
+    - reference: MedicationRequest/FijiMedicationRequestExample
+    quantity:
+      value: 15
+      unit: capsule
+      system: http://unitsofmeasure.org
+      code: '1'
+    whenPrepared: '2026-10-20T09:00:00+12:00'
+    whenHandedOver: '2026-10-20'
+    dosageInstruction:
+    - text: Take one capsule orally three times daily for 5 days.
+  MedicationRequest:
+  - resourceType: MedicationRequest
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication-request
+    status: active
+    intent: order
+    medicationCodeableConcept:
+      coding:
+      - system: http://snomed.info/sct
+        code: '27658006'
+        display: Amoxicillin-containing product
+    subject:
+      reference: Patient/FijiPatientExample
+    authoredOn: '2026-10-20'
+    requester:
+      reference: Practitioner/FijiPractitionerExample
+    dosageInstruction:
+    - text: Take one capsule orally three times daily for 5 days.
+  NamingSystem:
+  - resourceType: NamingSystem
+    extension:
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.identifier
+      valueIdentifier:
+        system: urn:ietf:rfc:3986
+        value: urn:oid:2.16.840.1.113883.4.642.40.1005.31.1
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.copyright
+      valueMarkdown: Distributed under the Creative Commons CC0-1.0 License (https://creativecommons.org/publicdomain/zero/1.0/)
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url
+      valueUri: https://core.fhir.health.gov.fj/NamingSystem/FijiEncounterIdentifier
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.version
+      valueString: 0.9.1
+    name: FijiEncounterIdentifier
+    status: active
+    kind: identifier
+    date: '2026-03-31'
+    publisher: MHMS Fiji
+    contact:
+    - name: MHMS Fiji
+      telecom:
+      - system: url
+        value: https://fhir.health.gov.fj
+    - name: Support
+      telecom:
+      - system: url
+        value: https://www.fhir.health.gov.fj
+    responsible: Ministry of Health and Medical Services, Fiji
+    description: NamingSystem for encounter identifiers for national systems in Fiji,
+      using a simulated identifier system for demonstration purposes.
+    jurisdiction:
+    - coding:
+      - system: urn:iso:std:iso:3166
+        code: FJ
+        display: Fiji
+    uniqueId:
+    - type: uri
+      value: http://fhir.health.gov.fj/identifier/encounter
+      preferred: true
+  - resourceType: NamingSystem
+    extension:
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.identifier
+      valueIdentifier:
+        system: urn:ietf:rfc:3986
+        value: urn:oid:2.16.840.1.113883.4.642.40.1005.31.2
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.copyright
+      valueMarkdown: Distributed under the Creative Commons CC0-1.0 License (https://creativecommons.org/publicdomain/zero/1.0/)
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url
+      valueUri: https://core.fhir.health.gov.fj/NamingSystem/FijiMedicationDispenseIdentifier
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.version
+      valueString: 0.9.1
+    name: FijiMedicationDispenseIdentifier
+    status: active
+    kind: identifier
+    date: '2026-10-14'
+    publisher: MHMS Fiji
+    contact:
+    - name: MHMS Fiji
+      telecom:
+      - system: url
+        value: https://fhir.health.gov.fj
+    - name: Support
+      telecom:
+      - system: url
+        value: https://www.fhir.health.gov.fj
+    responsible: Ministry of Health and Medical Services, Fiji
+    description: NamingSystem for Medication Dispense  identifiers in Fiji
+    jurisdiction:
+    - coding:
+      - system: urn:iso:std:iso:3166
+        code: FJ
+        display: Fiji
+    uniqueId:
+    - type: uri
+      value: http://fhir.health.gov.fj/identifier/msupply-dispense
+      preferred: true
+  - resourceType: NamingSystem
+    extension:
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.identifier
+      valueIdentifier:
+        system: urn:ietf:rfc:3986
+        value: urn:oid:2.16.840.1.113883.4.642.40.1005.31.3
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.copyright
+      valueMarkdown: Distributed under the Creative Commons CC0-1.0 License (https://creativecommons.org/publicdomain/zero/1.0/)
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url
+      valueUri: https://core.fhir.health.gov.fj/NamingSystem/FijiNationalPatientIdentifier
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.version
+      valueString: 0.9.1
+    name: FijiPatientIdentifier
+    status: active
+    kind: identifier
+    date: '2026-10-13'
+    publisher: MHMS Fiji
+    contact:
+    - name: MHMS Fiji
+      telecom:
+      - system: url
+        value: https://fhir.health.gov.fj
+    - name: Support
+      telecom:
+      - system: url
+        value: https://www.fhir.health.gov.fj
+    responsible: Ministry of Health and Medical Services, Fiji
+    description: 'NamingSystem for national patient identifiers in Fiji. Note: legacy
+      data may use a different naming system: http://health.gov.fj/FHIR/national-health-number.'
+    jurisdiction:
+    - coding:
+      - system: urn:iso:std:iso:3166
+        code: FJ
+        display: Fiji
+    uniqueId:
+    - type: uri
+      value: http://fhir.health.gov.fj/identifier/national-health-number
+      preferred: true
+  - resourceType: NamingSystem
+    extension:
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.identifier
+      valueIdentifier:
+        system: urn:ietf:rfc:3986
+        value: urn:oid:2.16.840.1.113883.4.642.40.1005.31.4
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.copyright
+      valueMarkdown: Distributed under the Creative Commons CC0-1.0 License (https://creativecommons.org/publicdomain/zero/1.0/)
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url
+      valueUri: https://core.fhir.health.gov.fj/NamingSystem/FijiOrganizationIdentifier
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.version
+      valueString: 0.9.1
+    name: FijiOrganizationIdentifier
+    status: active
+    kind: identifier
+    date: '2026-03-31'
+    publisher: MHMS Fiji
+    contact:
+    - name: MHMS Fiji
+      telecom:
+      - system: url
+        value: https://fhir.health.gov.fj
+    - name: Support
+      telecom:
+      - system: url
+        value: https://www.fhir.health.gov.fj
+    responsible: Ministry of Health and Medical Services, Fiji
+    description: NamingSystem for organization identifiers in Fiji, using a simulated
+      national identifier system for demonstration purposes.
+    jurisdiction:
+    - coding:
+      - system: urn:iso:std:iso:3166
+        code: FJ
+        display: Fiji
+    uniqueId:
+    - type: uri
+      value: http://fhir.health.gov.fj/identifier/facility
+      preferred: true
+  - resourceType: NamingSystem
+    extension:
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.identifier
+      valueIdentifier:
+        system: urn:ietf:rfc:3986
+        value: urn:oid:2.16.840.1.113883.4.642.40.1005.31.5
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.copyright
+      valueMarkdown: Distributed under the Creative Commons CC0-1.0 License (https://creativecommons.org/publicdomain/zero/1.0/)
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url
+      valueUri: https://core.fhir.health.gov.fj/NamingSystem/FijiPractitionerMedicalRegistrationNumber
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.version
+      valueString: 0.9.1
+    name: FijiPractitionerMedicalRegistrationNumber
+    status: active
+    kind: identifier
+    date: '2026-10-14'
+    publisher: MHMS Fiji
+    contact:
+    - name: MHMS Fiji
+      telecom:
+      - system: url
+        value: https://fhir.health.gov.fj
+    - name: Support
+      telecom:
+      - system: url
+        value: https://www.fhir.health.gov.fj
+    responsible: Ministry of Health and Medical Services, Fiji
+    description: NamingSystem for practitioner medical registration number registration
+      identifiers in Fiji
+    jurisdiction:
+    - coding:
+      - system: urn:iso:std:iso:3166
+        code: FJ
+        display: Fiji
+    uniqueId:
+    - type: uri
+      value: http://fhir.health.gov.fj/identifier/practitioner-medical-registration
+      preferred: true
+  - resourceType: NamingSystem
+    extension:
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.identifier
+      valueIdentifier:
+        system: urn:ietf:rfc:3986
+        value: urn:oid:2.16.840.1.113883.4.642.40.1005.31.6
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.copyright
+      valueMarkdown: Distributed under the Creative Commons CC0-1.0 License (https://creativecommons.org/publicdomain/zero/1.0/)
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url
+      valueUri: https://core.fhir.health.gov.fj/NamingSystem/FijiRISAccessionNumber
+    - url: http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.version
+      valueString: 0.9.1
+    name: FijiRISAccessionNumber
+    status: active
+    kind: identifier
+    date: '2026-03-31'
+    publisher: MHMS Fiji
+    contact:
+    - name: MHMS Fiji
+      telecom:
+      - system: url
+        value: https://fhir.health.gov.fj
+    - name: Support
+      telecom:
+      - system: url
+        value: https://www.fhir.health.gov.fj
+    responsible: Ministry of Health and Medical Services, Fiji
+    description: NamingSystem for RIS Accession number.
+    jurisdiction:
+    - coding:
+      - system: urn:iso:std:iso:3166
+        code: FJ
+        display: Fiji
+    uniqueId:
+    - type: uri
+      value: http://fhir.health.gov.fj/identifier/ris-accession-number
+      preferred: true
+    - type: uri
+      value: http://health.gov.fj/FHIR/mris-accession-number
+      preferred: false
+  Observation:
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-bmi
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: vital-signs
+        display: Vital Signs
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 39156-5
+        display: Body mass index (BMI) [Ratio]
+    subject:
+      reference: Patient/FijiPatientExample
+    encounter:
+      reference: Encounter/FijiEncounterExample
+    effectiveDateTime: '2026-09-07'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    valueQuantity:
+      value: 24.8
+      unit: kg/m2
+      system: http://unitsofmeasure.org
+      code: kg/m2
+    interpretation:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation
+        code: H
+        display: High
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-height
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: vital-signs
+        display: Vital Signs
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 8302-2
+        display: Body height
+    subject:
+      reference: Patient/FijiPatientExample
+    effectiveDateTime: '2026-09-08T09:16:00+10:00'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    valueQuantity:
+      value: 178.5
+      unit: cm
+      system: http://unitsofmeasure.org
+      code: cm
+    device:
+      reference: Device/FijiDeviceExampleStadiometer
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-weight
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: vital-signs
+        display: Vital Signs
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 29463-7
+        display: Body weight
+    subject:
+      reference: Patient/FijiPatientExample
+    encounter:
+      reference: Encounter/FijiEncounterExample
+    effectiveDateTime: '2026-09-08T09:15:00+10:00'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    valueQuantity:
+      value: 98.4
+      unit: kg
+      system: http://unitsofmeasure.org
+      code: kg
+    device:
+      reference: Device/FijiDeviceExampleScale
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: laboratory
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 2703-7
+        display: Oxygen [Partial pressure] in Arterial blood
+    subject:
+      reference: Patient/FijiPatientExample
+    effectiveDateTime: '2026-09-09T10:30:00+12:00'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    valueQuantity:
+      value: 85
+      system: http://unitsofmeasure.org
+      code: mm[Hg]
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-blood-pressure
+    extension:
+    - url: http://hl7.org/fhir/StructureDefinition/observation-bodyPosition
+      valueCodeableConcept:
+        coding:
+        - system: http://snomed.info/sct
+          code: '33586001'
+          display: Sitting position
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: vital-signs
+        display: Vital Signs
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 85354-9
+        display: Blood pressure panel with all children optional
+    subject:
+      reference: Patient/FijiPatientExample
+    effectiveDateTime: '2026-09-07T10:30:00+10:00'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    interpretation:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation
+        code: H
+        display: High
+    component:
+    - code:
+        coding:
+        - system: http://loinc.org
+          code: 8480-6
+      valueQuantity:
+        value: 128
+        unit: mmHg
+        system: http://unitsofmeasure.org
+        code: mm[Hg]
+      interpretation:
+      - coding:
+        - system: http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation
+          code: "N"
+          display: Normal
+    - code:
+        coding:
+        - system: http://loinc.org
+          code: 8462-4
+      valueQuantity:
+        value: 82
+        unit: mmHg
+        system: http://unitsofmeasure.org
+        code: mm[Hg]
+      interpretation:
+      - coding:
+        - system: http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation
+          code: H
+          display: High
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: laboratory
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 14646-4
+        display: Cholesterol in HDL [Moles/volume] in Serum or Plasma
+    subject:
+      reference: Patient/FijiPatientExample
+    effectiveDateTime: '2026-09-23T09:00:00+12:00'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    valueQuantity:
+      value: 1.3
+      system: http://unitsofmeasure.org
+      code: mmol/L
+    specimen:
+      reference: Specimen/ExampleLipidSpecimen
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: laboratory
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 22748-8
+        display: Cholesterol in LDL [Moles/volume] in Serum or Plasma
+    subject:
+      reference: Patient/FijiPatientExample
+    effectiveDateTime: '2026-09-23T09:00:00+12:00'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    valueQuantity:
+      value: 2.7
+      system: http://unitsofmeasure.org
+      code: mmol/L
+    specimen:
+      reference: Specimen/ExampleLipidSpecimen
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: laboratory
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 100898-6
+        display: Lipid panel - Serum or Plasma
+    subject:
+      reference: Patient/FijiPatientExample
+    effectiveDateTime: '2026-09-23T09:00:00+12:00'
+    issued: '2026-09-23T12:00:00+12:00'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    specimen:
+      reference: Specimen/ExampleLipidSpecimen
+    hasMember:
+    - reference: Observation/ExampleTotalCholesterol
+    - reference: Observation/ExampleHDLCholesterol
+    - reference: Observation/ExampleLDLCholesterol
+    - reference: Observation/ExampleTriglycerides
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: laboratory
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 14647-2
+        display: Cholesterol [Moles/volume] in Serum or Plasma
+    subject:
+      reference: Patient/FijiPatientExample
+    effectiveDateTime: '2026-09-23T09:00:00+12:00'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    valueQuantity:
+      value: 4.8
+      system: http://unitsofmeasure.org
+      code: mmol/L
+    specimen:
+      reference: Specimen/ExampleLipidSpecimen
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: laboratory
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 14927-8
+        display: Triglyceride [Moles/volume] in Serum or Plasma
+    subject:
+      reference: Patient/FijiPatientExample
+    effectiveDateTime: '2026-09-23T09:00:00+12:00'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    valueQuantity:
+      value: 1.4
+      system: http://unitsofmeasure.org
+      code: mmol/L
+    specimen:
+      reference: Specimen/ExampleLipidSpecimen
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-body-temperature
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: vital-signs
+        display: Vital Signs
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 8310-5
+        display: Body temperature
+    subject:
+      reference: Patient/FijiPatientExample
+    effectiveDateTime: '2026-09-08T09:30:00+12:00'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    valueQuantity:
+      value: 39.1
+      unit: "°C"
+      system: http://unitsofmeasure.org
+      code: Cel
+    interpretation:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation
+        code: H
+        display: High
+    bodySite:
+      coding:
+      - system: http://snomed.info/sct
+        code: '74262004'
+        display: Oral cavity
+    method:
+      coding:
+      - system: http://snomed.info/sct
+        code: '89003005'
+        display: Oral temperature taking
+    referenceRange:
+    - low:
+        value: 36.1
+        unit: "°C"
+        system: http://unitsofmeasure.org
+        code: Cel
+      high:
+        value: 38
+        unit: "°C"
+        system: http://unitsofmeasure.org
+        code: Cel
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-diagnostic-observation
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/v2-0074
+        code: RAD
+        display: Radiology
+    code:
+      coding:
+      - system: http://snomed.info/sct
+        code: '1290960005'
+        display: Plain X-ray of chest abnormal
+    subject:
+      reference: Patient/FijiPatientExample
+    effectiveDateTime: '2026-09-28T09:30:00+12:00'
+    performer:
+    - reference: Practitioner/FijiRadiologistExample
+    hasMember:
+    - reference: Observation/FijiDiagnosticObservationPulmonaryConsolidation
+    - reference: Observation/FijiDiagnosticObservationPleuralEffusion
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-diagnostic-observation
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/v2-0074
+        code: RAD
+        display: Radiology
+    code:
+      coding:
+      - system: http://snomed.info/sct
+        code: '300999006'
+        display: Basal pneumonia
+    subject:
+      reference: Patient/FijiPatientExample
+    effectiveDateTime: '2026-09-28T09:30:00+12:00'
+    performer:
+    - reference: Practitioner/FijiRadiologistExample
+    bodySite:
+      coding:
+      - system: http://snomed.info/sct
+        code: '724223001'
+        display: Bone structure of left rib
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-diagnostic-observation
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/v2-0074
+        code: RAD
+        display: Radiology
+    code:
+      coding:
+      - system: http://snomed.info/sct
+        code: '95436008'
+        display: Lung consolidation
+    subject:
+      reference: Patient/FijiPatientExample
+    effectiveDateTime: '2026-09-28T09:30:00+12:00'
+    performer:
+    - reference: Practitioner/FijiRadiologistExample
+    bodySite:
+      coding:
+      - system: http://snomed.info/sct
+        code: '44029006'
+        display: Left lung structure
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-head-circumference
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: vital-signs
+        display: Vital Signs
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 9843-4
+        display: Head Occipital-frontal circumference
+    subject:
+      reference: Patient/FijiPatientChildExample
+    effectiveDateTime: '2026-09-09T10:15:00+12:00'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    valueQuantity:
+      value: 42.5
+      unit: cm
+      system: http://unitsofmeasure.org
+      code: cm
+  - resourceType: Observation
+    status: final
+    code:
+      coding:
+      - system: http://snomed.info/sct
+        code: '363788007'
+        display: Clinical history/examination observable
+    subject:
+      reference: Patient/FijiPatientExample
+    effectiveDateTime: '2026-09-08'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    valueCodeableConcept:
+      coding:
+      - system: http://snomed.info/sct
+        code: '271807003'
+        display: Skin rash
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-heart-rate
+    extension:
+    - url: http://hl7.org/fhir/StructureDefinition/observation-bodyPosition
+      valueCodeableConcept:
+        coding:
+        - system: http://snomed.info/sct
+          code: '33586001'
+          display: Sitting position
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: vital-signs
+        display: Vital Signs
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 8867-4
+        display: Heart rate
+    subject:
+      reference: Patient/FijiPatientExample
+    encounter:
+      reference: Encounter/FijiEncounterExample
+    effectiveDateTime: '2026-09-08T09:30:00+10:00'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    valueQuantity:
+      value: 78
+      unit: "/min"
+      system: http://unitsofmeasure.org
+      code: "/min"
+    bodySite:
+      coding:
+      - system: http://snomed.info/sct
+        code: '368503001'
+        display: Structure of right radial artery
+    method:
+      coding:
+      - system: http://snomed.info/sct
+        code: '113011001'
+        display: Palpation
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-oxygen-saturation
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: vital-signs
+        display: Vital Signs
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 2708-6
+        display: Oxygen saturation in Arterial blood
+    subject:
+      reference: Patient/FijiPatientExample
+    encounter:
+      reference: Encounter/FijiEncounterExample
+    effectiveDateTime: '2026-09-08T10:15:00+10:00'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    valueQuantity:
+      value: 97
+      unit: "%"
+      system: http://unitsofmeasure.org
+      code: "%"
+    interpretation:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation
+        code: "N"
+        display: Normal
+    device:
+      reference: Device/FijiDeviceExamplePulseOximeter
+  - resourceType: Observation
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-respiratory-rate
+    extension:
+    - url: http://hl7.org/fhir/StructureDefinition/observation-bodyPosition
+      valueCodeableConcept:
+        coding:
+        - system: http://snomed.info/sct
+          code: '33586001'
+          display: Sitting position
+    status: final
+    category:
+    - coding:
+      - system: http://terminology.hl7.org/CodeSystem/observation-category
+        code: vital-signs
+        display: Vital Signs
+    code:
+      coding:
+      - system: http://loinc.org
+        code: 9279-1
+        display: Respiratory rate
+    subject:
+      reference: Patient/FijiPatientExample
+    encounter:
+      reference: Encounter/FijiEncounterExample
+    effectiveDateTime: '2026-09-08T10:30:00+10:00'
+    performer:
+    - reference: Practitioner/FijiPractitionerExample
+    valueQuantity:
+      value: 18
+      unit: breaths/minute
+      system: http://unitsofmeasure.org
+      code: "/min"
+    method:
+      coding:
+      - system: http://snomed.info/sct
+        code: '408867002'
+        display: Taking respiratory rate
+  Organization:
+  - resourceType: Organization
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+    identifier:
+    - system: http://fhir.health.gov.fj/identifier/facility
+      value: CLINIC-001
+    active: true
+    type:
+    - coding:
+      - system: http://snomed.info/sct
+        code: '394761003'
+        display: General practitioner practice site
+      text: Primary Care Clinic
+    name: Navua Community Clinic
+    telecom:
+    - system: phone
+      value: "+679 346 7000"
+      use: work
+    address:
+    - text: Navua Community Clinic, Navua, Fiji
+      line:
+      - Main Road
+      city: Navua
+      country: Fiji
+  - resourceType: Organization
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+    active: true
+    type:
+    - coding:
+      - system: https://core.fhir.health.gov.fj/CodeSystem/fiji-admin-zones
+        code: division
+        display: Division
+      text: Division - highest level health admin zone
+    name: Northern Division - Vanua Levu and Taveuni
+  - resourceType: Organization
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+    active: true
+    type:
+    - coding:
+      - system: https://core.fhir.health.gov.fj/CodeSystem/fiji-admin-zones
+        code: division
+        display: Division
+      text: Division - highest level health admin zone
+    name: Central Division - capital regions and surrounding provinces
+  - resourceType: Organization
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+    identifier:
+    - system: http://fhir.health.gov.fj/identifier/facility
+      value: HOSP-001
+    active: true
+    type:
+    - coding:
+      - system: http://snomed.info/sct
+        code: '22232009'
+        display: Hospital
+      text: Hospital
+    name: Namosi District Hospital
+    telecom:
+    - system: phone
+      value: "+679 345 6000"
+      use: work
+    address:
+    - text: Namosi District Hospital, Namosi, Fiji
+      line:
+      - Hospital Road
+      city: Namosi
+      country: Fiji
+    partOf:
+      reference: Organization/FijiSubdivisionExampleNamosi
+  - resourceType: Organization
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+    active: true
+    type:
+    - coding:
+      - system: https://core.fhir.health.gov.fj/CodeSystem/fiji-admin-zones
+        code: medicalarea
+        display: MedicalArea
+      text: Medical Area - health admin zone part of a Subdivision
+    name: Medical Area 1 - somewhere in Savusavu
+    partOf:
+      reference: Organization/FijiSubdivisionExample
+  - resourceType: Organization
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+    active: true
+    type:
+    - coding:
+      - system: https://core.fhir.health.gov.fj/CodeSystem/fiji-admin-zones
+        code: nursingzone
+        display: NursingZone
+      text: Nursing Zone - health admin zone part of a Medical Area
+    name: Nursing Zone 1 - in Medical Area 1 somewhere in Savusavu
+    partOf:
+      reference: Organization/FijiMedicalAreaExample
+  - resourceType: Organization
+    identifier:
+    - system: http://fhir.health.gov.fj/identifier/facility
+      value: FJ-HOSP-SUH-001
+    name: Suva Divisional Hospital
+    telecom:
+    - system: phone
+      value: "+6793313444"
+      use: work
+    - system: email
+      value: info@suvahospital.gov.fj
+      use: work
+    address:
+    - line:
+      - Amy Street
+      city: Suva
+      district: Central Division
+      country: FJ
+    partOf:
+      reference: Organization/FijiDivisionExampleCentral
+  - resourceType: Organization
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+    active: true
+    type:
+    - coding:
+      - system: https://core.fhir.health.gov.fj/CodeSystem/fiji-admin-zones
+        code: subdivision
+        display: Subdivision
+      text: Subdivision - health admin zone part of a Division
+    name: Savusavu sub-division
+    partOf:
+      reference: Organization/FijiDivisionExample
+  - resourceType: Organization
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone
+    active: true
+    type:
+    - coding:
+      - system: https://core.fhir.health.gov.fj/CodeSystem/fiji-admin-zones
+        code: subdivision
+        display: Subdivision
+      text: Subdivision - health admin zone part of a Division
+    name: Serua/Namosi sub-division
+    partOf:
+      reference: Organization/FijiDivisionExampleCentral
+  Patient:
+  - resourceType: Patient
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    identifier:
+    - system: http://health.example.org/fhir/identifier
+      value: '987654231'
+    - use: official
+      system: http://fhir.health.gov.fj/identifier/national-health-number
+      value: '44555666'
+    name:
+    - use: official
+      text: Adi Kalo
+      family: Kalo
+      given:
+      - Adi
+    gender: female
+    birthDate: '2024-11-02'
+    managingOrganization:
+      reference: Organization/FijiNursingZoneExample
+  - resourceType: Patient
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    extension:
+    - extension:
+      - url: yasana
+        valueCodeableConcept:
+          coding:
+          - system: https://core.fhir.health.gov.fj/CodeSystem/fiji-yasana
+            code: bua
+            display: Bua
+      - url: tikina
+        valueCodeableConcept:
+          coding:
+          - system: https://core.fhir.health.gov.fj/CodeSystem/fiji-tikina
+            code: dama
+            display: Dama Tikina
+      - url: korodina
+        valueCodeableConcept:
+          coding:
+          - system: https://core.fhir.health.gov.fj/CodeSystem/fiji-korodina
+            code: nagadoa
+            display: NagaDoa
+      - url: yavusa
+        valueCodeableConcept:
+          coding:
+          - system: https://core.fhir.health.gov.fj/CodeSystem/fiji-yavusa
+            code: kai-narocake
+            display: Kai Narocake
+      - url: mataqali
+        valueCodeableConcept:
+          coding:
+          - system: https://core.fhir.health.gov.fj/CodeSystem/fiji-mataqali
+            code: tova-natokalau
+            display: Tova Natokalau
+      - url: tokatoka
+        valueCodeableConcept:
+          coding:
+          - system: https://core.fhir.health.gov.fj/CodeSystem/fiji-tokatoka
+            code: tk-bureta
+            display: Tk Bureta
+      url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-iTaukei-affiliation
+    - url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient-ethnicity
+      valueCodeableConcept:
+        coding:
+        - system: https://core.fhir.health.gov.fj/CodeSystem/fiji-ethnicity
+          code: iTaukei
+          display: iTaukei
+        text: iTaukei
+    - url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient-occupation
+      valueCodeableConcept:
+        coding:
+        - system: https://core.fhir.health.gov.fj/CodeSystem/fiji-occupation
+          code: teacher
+          display: Teacher
+        text: Teacher
+    identifier:
+    - system: http://fhir.health.gov.fj/identifier/national-health-number
+      value: FJ-NHI-982345671
+    name:
+    - use: official
+      text: Jone Nabou
+      family: Nabou
+      given:
+      - Jone
+    - use: usual
+      text: Jone Nabou
+      given:
+      - Jone
+    gender: male
+    birthDate: '1992-04-17'
+    address:
+    - text: Nadi Village, Ba Province
+      country: FJ
+  - resourceType: Patient
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    identifier:
+    - system: http://health.example.org/fhir/identifier
+      value: '123456789'
+    - use: official
+      system: http://fhir.health.gov.fj/identifier/national-health-number
+      value: '11122333'
+    name:
+    - use: official
+      text: Michael Taviri Kalo
+      family: Kalo
+      given:
+      - Michael
+      - Taviri
+    - use: usual
+      text: Taviri
+      given:
+      - Taviri
+    gender: male
+    birthDate: '1990-04-12'
+    managingOrganization:
+      reference: Organization/FijiNursingZoneExample
+  - resourceType: Patient
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    identifier:
+    - system: http://health.example.org/fhir/identifier
+      value: '987654321'
+    - use: official
+      system: http://fhir.health.gov.fj/identifier/national-health-number
+      value: '22333444'
+    name:
+    - use: official
+      text: Tevita Kalo
+      family: Kalo
+      given:
+      - Tevita
+    - use: usual
+      text: Susuga Tui
+      given:
+      - Tui
+      prefix:
+      - Susuga
+    gender: male
+    birthDate: '1985-11-02'
+    managingOrganization:
+      reference: Organization/FijiNursingZoneExample
+  - resourceType: Patient
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+    identifier:
+    - system: http://fhir.health.gov.fj/identifier/national-health-number
+      value: FJ-NHI-771245903
+    name:
+    - use: official
+      text: Anita Prasad
+      family: Prasad
+      given:
+      - Anita
+    - use: usual
+      text: Anita Prasad
+      given:
+      - Anita
+    gender: female
+    birthDate: '1985-09-02'
+    _birthDate:
+      extension:
+      - url: https://core.fhir.health.gov.fj/StructureDefinition/birthdate-verified-indicator
+        valueBoolean: true
+    address:
+    - text: Lautoka, Western Division
+      country: FJ
+    managingOrganization:
+      reference: Organization/FijiNursingZoneExample
+  Practitioner:
+  - resourceType: Practitioner
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+    identifier:
+    - system: http://fhir.health.gov.fj/identifier/practitioner-medical-registration
+      value: MED-12345
+    name:
+    - use: official
+      text: Jone Viliame Nabose
+      family: Nabose
+      given:
+      - Jone
+      - Viliame
+    - use: usual
+      text: Jone Nabose
+      family: Nabose
+      given:
+      - Jone
+    telecom:
+    - system: phone
+      value: "+679 331 0000"
+      use: work
+    - system: email
+      value: jone.nabose@example.org
+      use: work
+    address:
+    - use: work
+      type: physical
+      text: Hospital Road, Suva
+      line:
+      - Hospital Road
+      city: Suva
+      country: Fiji
+    gender: male
+    qualification:
+    - code:
+        text: Bachelor of Medicine and Bachelor of Surgery
+    communication:
+    - coding:
+      - system: urn:ietf:bcp:47
+        code: en
+      text: English
+    - coding:
+      - system: urn:ietf:bcp:47
+        code: fj
+      text: Fijian
+  - resourceType: Practitioner
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+    identifier:
+    - system: http://fhir.health.gov.fj/identifier/practitioner-medical-registration
+      value: RAD-12345
+    name:
+    - use: official
+      text: Michael James Smith
+      family: Smith
+      given:
+      - Michael
+      - James
+    telecom:
+    - system: phone
+      value: "+679 331 1234"
+      use: work
+    - system: email
+      value: mj.smith@example.org
+      use: work
+    address:
+    - use: work
+      type: physical
+      text: Raidiology Road, Suva
+      line:
+      - Radiology Road
+      city: Suva
+      country: Fiji
+    gender: male
+    communication:
+    - coding:
+      - system: urn:ietf:bcp:47
+        code: en
+      text: English
+  PractitionerRole:
+  - resourceType: PractitionerRole
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+    period:
+      start: '2023-01-01'
+    practitioner:
+      reference: Practitioner/FijiPractitionerExample
+    organization:
+      reference: Organization/FijiOrganizationExample
+    code:
+    - text: General Practitioner
+    specialty:
+    - text: Family Medicine
+    telecom:
+    - system: phone
+      value: "+685123456"
+  Procedure:
+  - resourceType: Procedure
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-procedure
+    status: completed
+    category:
+      coding:
+      - system: http://snomed.info/sct
+        code: '387713003'
+        display: Surgical procedure
+    code:
+      coding:
+      - system: http://snomed.info/sct
+        code: '80146002'
+        display: Appendectomy
+    subject:
+      reference: Patient/FijiPatientExample
+    encounter:
+      reference: Encounter/FijiEncounterExample
+    performedDateTime: '2026-11-16T09:30:00+12:00'
+    performer:
+    - function:
+        coding:
+        - system: http://snomed.info/sct
+          code: '304292004'
+          display: Surgeon
+      actor:
+        reference: Practitioner/FijiPractitionerExample
+  RelatedPerson:
+  - resourceType: RelatedPerson
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-related-person
+    active: false
+    patient:
+      reference: Patient/FijiPatientExample
+  ServiceRequest:
+  - resourceType: ServiceRequest
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-service-request
+    identifier:
+    - value: sr-ct-head-001
+    status: completed
+    intent: order
+    priority: routine
+    code:
+      coding:
+      - system: http://snomed.info/sct
+        code: '77477000'
+        display: Computerized axial tomography
+    subject:
+      reference: Patient/FijiPatientExample
+    encounter:
+      reference: Encounter/FijiEncounterExample
+    authoredOn: '2026-10-05T09:15:00+12:00'
+    requester:
+      reference: Practitioner/FijiPractitionerExample
+    reasonCode:
+    - coding:
+      - system: http://snomed.info/sct
+        code: '25064002'
+        display: Headache
+  Specimen:
+  - resourceType: Specimen
+    status: available
+    type:
+      coding:
+      - system: http://snomed.info/sct
+        code: '119364003'
+        display: Serum specimen
+    subject:
+      reference: Patient/FijiPatientExample
+    receivedTime: '2026-09-23T09:15:00+12:00'
+    collection:
+      collectedDateTime: '2026-09-23T08:45:00+12:00'
+      bodySite:
+        coding:
+        - system: http://snomed.info/sct
+          code: '14975008'
+          display: Forearm structure
+  - resourceType: Specimen
+    meta:
+      profile:
+      - https://core.fhir.health.gov.fj/StructureDefinition/fiji-specimen
+    status: unavailable
+    type:
+      coding:
+      - system: http://terminology.hl7.org/CodeSystem/v2-0487
+        code: BDY
+    subject:
+      reference: Patient/FijiPatientExample
+:patch_body_list:
+  :FHIRPATHPatchJson: {}
+  :JSONPatch: {}
+:resource_types_to_search:
+- Practitioner
+- PractitionerRole
+- Organization
+- Patient
+- RelatedPerson
+- Condition
+- Procedure
+- Location
+- Encounter
+- ServiceRequest
+- Observation
+- Device
+- Medication
+- MedicationRequest

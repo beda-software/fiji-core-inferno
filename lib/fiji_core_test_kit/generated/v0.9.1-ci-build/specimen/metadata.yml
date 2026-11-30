@@ -1,0 +1,70 @@
+---
+:name: fiji_specimen
+:class_name: FijiSpecimenSequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: Specimen
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-specimen
+:profile_name: Fiji Specimen
+:profile_version: 0.9.1
+:title: Fiji Specimen
+:short_description: Verify support for the server capabilities required by the Fiji
+  Specimen.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts: []
+:must_supports:
+  :extensions: []
+  :slices: []
+  :elements:
+  - :path: type
+  - :path: subject
+    :types:
+    - Reference
+    :target_profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+:mandatory_elements:
+- Specimen.type
+- Specimen.subject
+:bindings:
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/specimen-status
+  :path: status
+:references:
+- :path: Specimen.subject
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  :resource_types:
+  - Patient
+- :path: Specimen.parent
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+- :path: Specimen.request
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+- :path: Specimen.collection.collector
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+- :path: Specimen.processing.additive
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Substance|4.0.1
+:tests:
+- :id: fiji_core_v091_ci_build_specimen_read_test
+  :file_name: specimen_read_test.rb
+- :id: fiji_core_v091_ci_build_specimen_validation_test
+  :file_name: specimen_validation_test.rb
+- :id: fiji_core_v091_ci_build_specimen_must_support_test
+  :file_name: specimen_must_support_test.rb
+- :id: fiji_core_v091_ci_build_specimen_reference_resolution_test
+  :file_name: specimen_reference_resolution_test.rb
+:id: fiji_core_v091_ci_build_specimen
+:file_name: specimen_group.rb
+:delayed_references: []

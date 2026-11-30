@@ -1,0 +1,108 @@
+---
+:name: fiji_allergy_intolerance
+:class_name: FijiAllergyIntoleranceSequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: AllergyIntolerance
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-allergy-intolerance
+:profile_name: Fiji Allergy/Intolerance
+:profile_version: 0.9.1
+:title: Fiji Allergy/Intolerance
+:short_description: Verify support for the server capabilities required by the Fiji
+  Allergy/Intolerance.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts:
+- clinicalStatus
+- verificationStatus
+:must_supports:
+  :extensions: []
+  :slices:
+  - :slice_id: AllergyIntolerance.onset[x]:onsetDateTime
+    :slice_name: onsetDateTime
+    :path: onset[x]
+    :discriminator:
+      :type: type
+      :code: DateTime
+  :elements:
+  - :path: clinicalStatus
+  - :path: verificationStatus
+  - :path: category
+  - :path: criticality
+  - :path: code
+  - :path: note
+  - :path: reaction
+  - :path: reaction.manifestation
+  - :path: reaction.severity
+:mandatory_elements:
+- AllergyIntolerance.category
+- AllergyIntolerance.code
+- AllergyIntolerance.patient
+- AllergyIntolerance.reaction.manifestation
+:bindings:
+- :type: CodeableConcept
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/allergyintolerance-clinical
+  :path: clinicalStatus
+- :type: CodeableConcept
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/allergyintolerance-verification
+  :path: verificationStatus
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/allergy-intolerance-type
+  :path: type
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/allergy-intolerance-category
+  :path: category
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/allergy-intolerance-criticality
+  :path: criticality
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/reaction-event-severity
+  :path: reaction.severity
+:references:
+- :path: AllergyIntolerance.patient
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  :resource_types:
+  - Patient
+- :path: AllergyIntolerance.encounter
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Encounter|4.0.1
+- :path: AllergyIntolerance.recorder
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+  :resource_types:
+  - Practitioner
+  - PractitionerRole
+- :path: AllergyIntolerance.asserter
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+:tests:
+- :id: fiji_core_v091_ci_build_allergy_intolerance_read_test
+  :file_name: allergy_intolerance_read_test.rb
+- :id: fiji_core_v091_ci_build_allergy_intolerance_validation_test
+  :file_name: allergy_intolerance_validation_test.rb
+- :id: fiji_core_v091_ci_build_allergy_intolerance_must_support_test
+  :file_name: allergy_intolerance_must_support_test.rb
+:id: fiji_core_v091_ci_build_allergy_intolerance
+:file_name: allergy_intolerance_group.rb
+:delayed_references:
+- :path: recorder
+  :resources:
+  - Practitioner
+  - PractitionerRole

@@ -1,0 +1,157 @@
+---
+:name: fiji_encounter
+:class_name: FijiEncounterSequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: Encounter
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+:profile_name: Fiji Healthcare Encounter
+:profile_version: 0.9.1
+:title: Fiji Healthcare Encounter
+:short_description: Verify support for the server capabilities required by the Fiji
+  Healthcare Encounter.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts:
+- participant.type
+:must_supports:
+  :extensions: []
+  :slices: []
+  :elements:
+  - :path: identifier
+  - :path: status
+  - :path: class
+  - :path: serviceType
+  - :path: subject
+    :types:
+    - Reference
+    :target_profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  - :path: participant.type
+  - :path: participant.individual
+    :types:
+    - Reference
+  - :path: period
+  - :path: reasonCode
+  - :path: reasonReference
+    :types:
+    - Reference
+:mandatory_elements:
+- Encounter.status
+- Encounter.statusHistory.status
+- Encounter.statusHistory.period
+- Encounter.class
+- Encounter.classHistory.class
+- Encounter.classHistory.period
+- Encounter.subject
+- Encounter.diagnosis.condition
+- Encounter.location.location
+:bindings:
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/encounter-status
+  :path: status
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/encounter-status
+  :path: statusHistory.status
+- :type: CodeableConcept
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/encounter-participant-type
+  :path: participant.type
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/encounter-location-status
+  :path: location.status
+:references:
+- :path: Encounter.subject
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  :resource_types:
+  - Patient
+- :path: Encounter.episodeOfCare
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/EpisodeOfCare|4.0.1
+- :path: Encounter.basedOn
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+- :path: Encounter.participant.individual
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-related-person
+  :resource_types:
+  - Practitioner
+  - PractitionerRole
+  - RelatedPerson
+- :path: Encounter.appointment
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Appointment|4.0.1
+- :path: Encounter.reasonReference
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-condition
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-procedure
+  :resource_types:
+  - Condition
+  - Procedure
+- :path: Encounter.diagnosis.condition
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Condition|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+- :path: Encounter.account
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Account|4.0.1
+- :path: Encounter.hospitalization.origin
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Location|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+- :path: Encounter.hospitalization.destination
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Location|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+- :path: Encounter.location.location
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-location
+  :resource_types:
+  - Location
+- :path: Encounter.serviceProvider
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+  :resource_types:
+  - Organization
+- :path: Encounter.partOf
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Encounter|4.0.1
+:tests:
+- :id: fiji_core_v091_ci_build_encounter_read_test
+  :file_name: encounter_read_test.rb
+- :id: fiji_core_v091_ci_build_encounter_validation_test
+  :file_name: encounter_validation_test.rb
+- :id: fiji_core_v091_ci_build_encounter_must_support_test
+  :file_name: encounter_must_support_test.rb
+- :id: fiji_core_v091_ci_build_encounter_reference_resolution_test
+  :file_name: encounter_reference_resolution_test.rb
+:id: fiji_core_v091_ci_build_encounter
+:file_name: encounter_group.rb
+:delayed_references:
+- :path: participant.individual
+  :resources:
+  - Practitioner
+  - PractitionerRole
+  - RelatedPerson
+- :path: reasonReference
+  :resources:
+  - Condition
+  - Procedure
+- :path: location.location
+  :resources:
+  - Location
+- :path: serviceProvider
+  :resources:
+  - Organization

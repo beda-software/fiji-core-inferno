@@ -1,0 +1,71 @@
+---
+:name: fiji_device
+:class_name: FijiDeviceSequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: Device
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-device
+:profile_name: Fiji Healthcare Device
+:profile_version: 0.9.1
+:title: Fiji Healthcare Device
+:short_description: Verify support for the server capabilities required by the Fiji
+  Healthcare Device.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts: []
+:must_supports:
+  :extensions: []
+  :slices: []
+  :elements:
+  - :path: deviceName
+:mandatory_elements:
+- Device.deviceName.name
+- Device.deviceName.type
+- Device.specialization.systemType
+- Device.version.value
+- Device.property.type
+:bindings:
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/udi-entry-type
+  :path: udiCarrier.entryType
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/device-status
+  :path: status
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/device-nametype
+  :path: deviceName.type
+:references:
+- :path: Device.definition
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/DeviceDefinition|4.0.1
+- :path: Device.patient
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+- :path: Device.owner
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+- :path: Device.location
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Location|4.0.1
+- :path: Device.parent
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+:tests:
+- :id: fiji_core_v091_ci_build_device_read_test
+  :file_name: device_read_test.rb
+- :id: fiji_core_v091_ci_build_device_validation_test
+  :file_name: device_validation_test.rb
+- :id: fiji_core_v091_ci_build_device_must_support_test
+  :file_name: device_must_support_test.rb
+:id: fiji_core_v091_ci_build_device
+:file_name: device_group.rb
+:delayed_references: []

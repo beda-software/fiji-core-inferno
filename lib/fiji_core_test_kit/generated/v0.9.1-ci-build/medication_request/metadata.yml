@@ -1,0 +1,179 @@
+---
+:name: fiji_medication_request
+:class_name: FijiMedicationRequestSequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: MedicationRequest
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication-request
+:profile_name: Fiji Medication Request
+:profile_version: 0.9.1
+:title: Fiji Medication Request
+:short_description: Verify support for the server capabilities required by the Fiji
+  Medication Request.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts: []
+:must_supports:
+  :extensions: []
+  :slices:
+  - :slice_id: MedicationRequest.medication[x]:medicationCodeableConcept
+    :slice_name: medicationCodeableConcept
+    :path: medication[x]
+    :discriminator:
+      :type: type
+      :code: CodeableConcept
+  - :slice_id: MedicationRequest.medication[x]:medicationReference
+    :slice_name: medicationReference
+    :path: medication[x]
+    :discriminator:
+      :type: type
+      :code: Reference
+  :elements:
+  - :path: status
+  - :path: intent
+  - :path: medication[x]
+    :types:
+    - Reference
+  - :path: subject
+    :types:
+    - Reference
+    :target_profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  - :path: encounter
+    :types:
+    - Reference
+    :target_profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+  - :path: authoredOn
+  - :path: requester
+    :types:
+    - Reference
+  - :path: reasonCode
+  - :path: reasonReference
+    :types:
+    - Reference
+  - :path: dosageInstruction
+  - :path: dosageInstruction.text
+:mandatory_elements:
+- MedicationRequest.status
+- MedicationRequest.intent
+- MedicationRequest.medication[x]
+- MedicationRequest.subject
+- MedicationRequest.authoredOn
+- MedicationRequest.requester
+- MedicationRequest.substitution.allowed[x]
+:bindings:
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/medicationrequest-status
+  :path: status
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/medicationrequest-intent
+  :path: intent
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/request-priority
+  :path: priority
+:references:
+- :path: MedicationRequest.medication[x]
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication
+  :resource_types:
+  - Medication
+- :path: MedicationRequest.subject
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  :resource_types:
+  - Patient
+- :path: MedicationRequest.encounter
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+  :resource_types:
+  - Encounter
+- :path: MedicationRequest.supportingInformation
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+- :path: MedicationRequest.requester
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+  :resource_types:
+  - Practitioner
+  - PractitionerRole
+  - Organization
+- :path: MedicationRequest.performer
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/RelatedPerson|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/CareTeam|4.0.1
+- :path: MedicationRequest.recorder
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+- :path: MedicationRequest.reasonReference
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-condition
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-diagnostic-observation
+  :resource_types:
+  - Condition
+  - Observation
+- :path: MedicationRequest.basedOn
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation|4.0.1
+- :path: MedicationRequest.insurance
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Coverage|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/ClaimResponse|4.0.1
+- :path: MedicationRequest.dispenseRequest.performer
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+- :path: MedicationRequest.priorPrescription
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+- :path: MedicationRequest.detectedIssue
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/DetectedIssue|4.0.1
+- :path: MedicationRequest.eventHistory
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Provenance|4.0.1
+:tests:
+- :id: fiji_core_v091_ci_build_medication_request_read_test
+  :file_name: medication_request_read_test.rb
+- :id: fiji_core_v091_ci_build_medication_request_validation_test
+  :file_name: medication_request_validation_test.rb
+- :id: fiji_core_v091_ci_build_medication_request_must_support_test
+  :file_name: medication_request_must_support_test.rb
+- :id: fiji_core_v091_ci_build_medication_request_reference_resolution_test
+  :file_name: medication_request_reference_resolution_test.rb
+:id: fiji_core_v091_ci_build_medication_request
+:file_name: medication_request_group.rb
+:delayed_references:
+- :path: encounter
+  :resources:
+  - Encounter
+- :path: requester
+  :resources:
+  - Practitioner
+  - PractitionerRole
+  - Organization
+- :path: reasonReference
+  :resources:
+  - Condition
+  - Observation
+  - Observation

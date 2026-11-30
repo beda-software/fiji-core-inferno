@@ -1,0 +1,47 @@
+---
+:name: fiji_related_person
+:class_name: FijiRelatedPersonSequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: RelatedPerson
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-related-person
+:profile_name: Fiji Healthcare Related Person
+:profile_version: 0.9.1
+:title: Fiji Healthcare Related Person
+:short_description: Verify support for the server capabilities required by the Fiji
+  Healthcare Related Person.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts: []
+:must_supports:
+  :extensions: []
+  :slices: []
+  :elements: []
+:mandatory_elements:
+- RelatedPerson.patient
+- RelatedPerson.communication.language
+:bindings:
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/administrative-gender
+  :path: gender
+:references:
+- :path: RelatedPerson.patient
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+:tests:
+- :id: fiji_core_v091_ci_build_related_person_read_test
+  :file_name: related_person_read_test.rb
+- :id: fiji_core_v091_ci_build_related_person_validation_test
+  :file_name: related_person_validation_test.rb
+- :id: fiji_core_v091_ci_build_related_person_must_support_test
+  :file_name: related_person_must_support_test.rb
+:id: fiji_core_v091_ci_build_related_person
+:file_name: related_person_group.rb
+:delayed_references: []

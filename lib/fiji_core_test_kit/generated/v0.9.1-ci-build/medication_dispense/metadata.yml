@@ -1,0 +1,194 @@
+---
+:name: fiji_medication_dispense
+:class_name: FijiMedicationDispenseSequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: MedicationDispense
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication-dispense
+:profile_name: Fiji Medication Dispense
+:profile_version: 0.9.1
+:title: Fiji Medication Dispense
+:short_description: Verify support for the server capabilities required by the Fiji
+  Medication Dispense.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts: []
+:must_supports:
+  :extensions: []
+  :slices:
+  - :slice_id: MedicationDispense.medication[x]:medicationCodeableConcept
+    :slice_name: medicationCodeableConcept
+    :path: medication[x]
+    :discriminator:
+      :type: type
+      :code: CodeableConcept
+  - :slice_id: MedicationDispense.medication[x]:medicationReference
+    :slice_name: medicationReference
+    :path: medication[x]
+    :discriminator:
+      :type: type
+      :code: Reference
+  - :slice_id: MedicationDispense.identifier:mSupplyDispenseId
+    :slice_name: mSupplyDispenseId
+    :path: identifier
+    :discriminator:
+      :type: value
+      :values:
+      - :path: system
+        :value: http://fhir.health.gov.fj/identifier/msupply-dispense
+  :elements:
+  - :path: identifier
+  - :path: identifier.use
+  - :path: identifier.system
+  - :path: identifier.value
+  - :path: status
+  - :path: medication[x]
+    :types:
+    - Reference
+  - :path: subject
+    :types:
+    - Reference
+    :target_profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  - :path: context
+    :types:
+    - Reference
+    :target_profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+  - :path: performer
+  - :path: performer.actor
+    :types:
+    - Reference
+  - :path: authorizingPrescription
+    :types:
+    - Reference
+    :target_profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication-request
+  - :path: quantity
+  - :path: daysSupply
+  - :path: whenPrepared
+  - :path: whenHandedOver
+  - :path: dosageInstruction
+  - :path: dosageInstruction.text
+:mandatory_elements:
+- MedicationDispense.identifier
+- MedicationDispense.identifier.system
+- MedicationDispense.identifier.value
+- MedicationDispense.status
+- MedicationDispense.medication[x]
+- MedicationDispense.subject
+- MedicationDispense.performer
+- MedicationDispense.performer.actor
+- MedicationDispense.authorizingPrescription
+- MedicationDispense.quantity
+- MedicationDispense.whenHandedOver
+- MedicationDispense.substitution.wasSubstituted
+:bindings:
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/identifier-use
+  :path: identifier.use
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/identifier-use
+  :path: identifier.use
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/medicationdispense-status
+  :path: status
+:references:
+- :path: MedicationDispense.identifier.assigner
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+- :path: MedicationDispense.identifier.assigner
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+- :path: MedicationDispense.partOf
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+- :path: MedicationDispense.medication[x]
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication
+  :resource_types:
+  - Medication
+- :path: MedicationDispense.subject
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  :resource_types:
+  - Patient
+- :path: MedicationDispense.context
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+  :resource_types:
+  - Encounter
+- :path: MedicationDispense.supportingInformation
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+- :path: MedicationDispense.performer.actor
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+  :resource_types:
+  - Practitioner
+  - PractitionerRole
+  - Organization
+- :path: MedicationDispense.location
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-location
+  :resource_types:
+  - Location
+- :path: MedicationDispense.authorizingPrescription
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication-request
+  :resource_types:
+  - MedicationRequest
+- :path: MedicationDispense.destination
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Location|4.0.1
+- :path: MedicationDispense.receiver
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Patient|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+- :path: MedicationDispense.substitution.responsibleParty
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1
+- :path: MedicationDispense.detectedIssue
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/DetectedIssue|4.0.1
+- :path: MedicationDispense.eventHistory
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Provenance|4.0.1
+:tests:
+- :id: fiji_core_v091_ci_build_medication_dispense_read_test
+  :file_name: medication_dispense_read_test.rb
+- :id: fiji_core_v091_ci_build_medication_dispense_validation_test
+  :file_name: medication_dispense_validation_test.rb
+- :id: fiji_core_v091_ci_build_medication_dispense_must_support_test
+  :file_name: medication_dispense_must_support_test.rb
+- :id: fiji_core_v091_ci_build_medication_dispense_reference_resolution_test
+  :file_name: medication_dispense_reference_resolution_test.rb
+:id: fiji_core_v091_ci_build_medication_dispense
+:file_name: medication_dispense_group.rb
+:delayed_references:
+- :path: context
+  :resources:
+  - Encounter
+- :path: performer.actor
+  :resources:
+  - Practitioner
+  - PractitionerRole
+  - Organization
+- :path: location
+  :resources:
+  - Location
+- :path: authorizingPrescription
+  :resources:
+  - MedicationRequest

@@ -1,0 +1,150 @@
+---
+:name: fiji_pathology_observation
+:class_name: FijiPathologyObservationSequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: Observation
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation
+:profile_name: Fiji Pathology Observation
+:profile_version: 0.9.1
+:title: Observation Fiji Pathology
+:short_description: Verify support for the server capabilities required by the Fiji
+  Pathology Observation.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts: []
+:must_supports:
+  :extensions: []
+  :slices: []
+  :elements:
+  - :path: status
+  - :path: category
+  - :path: code
+  - :path: subject
+    :types:
+    - Reference
+    :target_profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  - :path: effective[x]
+  - :path: performer
+    :types:
+    - Reference
+  - :path: value[x]
+  - :path: dataAbsentReason
+  - :path: interpretation
+  - :path: note
+  - :path: specimen
+    :types:
+    - Reference
+  - :path: referenceRange
+  - :path: hasMember
+    :types:
+    - Reference
+    :target_profiles:
+    - https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation
+  - :path: component
+  - :path: component.code
+  - :path: component.value[x]
+  - :path: component.dataAbsentReason
+:mandatory_elements:
+- Observation.status
+- Observation.category
+- Observation.code
+- Observation.subject
+- Observation.effective[x]
+- Observation.component.code
+:bindings:
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/observation-status
+  :path: status
+:references:
+- :path: Observation.basedOn
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/CarePlan|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/DeviceRequest|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/NutritionOrder|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1
+- :path: Observation.partOf
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/MedicationAdministration|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/MedicationDispense|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/MedicationStatement|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Procedure|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Immunization|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+- :path: Observation.subject
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  :resource_types:
+  - Patient
+- :path: Observation.focus
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Resource|4.0.1
+- :path: Observation.encounter
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+  :resource_types:
+  - Encounter
+- :path: Observation.performer
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+  :resource_types:
+  - Patient
+  - Practitioner
+  - PractitionerRole
+  - Organization
+- :path: Observation.specimen
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1
+- :path: Observation.device
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Device|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/DeviceMetric|4.0.1
+- :path: Observation.hasMember
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation
+  :resource_types:
+  - Observation
+- :path: Observation.derivedFrom
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/DocumentReference|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/ImagingStudy|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Media|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Observation|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/MolecularSequence|4.0.1
+:tests:
+- :id: fiji_core_v091_ci_build_fiji_pathology_observation_read_test
+  :file_name: fiji_pathology_observation_read_test.rb
+- :id: fiji_core_v091_ci_build_fiji_pathology_observation_validation_test
+  :file_name: fiji_pathology_observation_validation_test.rb
+- :id: fiji_core_v091_ci_build_fiji_pathology_observation_must_support_test
+  :file_name: fiji_pathology_observation_must_support_test.rb
+- :id: fiji_core_v091_ci_build_fiji_pathology_observation_reference_resolution_test
+  :file_name: fiji_pathology_observation_reference_resolution_test.rb
+:id: fiji_core_v091_ci_build_fiji_pathology_observation
+:file_name: fiji_pathology_observation_group.rb
+:delayed_references:
+- :path: encounter
+  :resources:
+  - Encounter
+- :path: performer
+  :resources:
+  - Practitioner
+  - PractitionerRole
+  - Organization
+- :path: hasMember
+  :resources:
+  - Observation

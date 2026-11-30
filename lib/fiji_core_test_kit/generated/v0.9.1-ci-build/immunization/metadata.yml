@@ -1,0 +1,117 @@
+---
+:name: fiji_immunization
+:class_name: FijiImmunizationSequence
+:version: v0.9.1-ci-build
+:reformatted_version: v091_ci_build
+:resource: Immunization
+:profile_url: https://core.fhir.health.gov.fj/StructureDefinition/fiji-immunization
+:profile_name: Fiji Immunization
+:profile_version: 0.9.1
+:title: Fiji Immunization
+:short_description: Verify support for the server capabilities required by the Fiji
+  Immunization.
+:interactions:
+- :code: read
+  :expectation: SHALL
+:operations: []
+:searches: []
+:search_definitions: {}
+:include_params: []
+:revincludes: []
+:required_concepts: []
+:must_supports:
+  :extensions: []
+  :slices:
+  - :slice_id: Immunization.occurrence[x]:occurrenceDateTime
+    :slice_name: occurrenceDateTime
+    :path: occurrence[x]
+    :discriminator:
+      :type: type
+      :code: DateTime
+  :elements:
+  - :path: status
+  - :path: vaccineCode
+  - :path: occurrence[x]
+  - :path: lotNumber
+  - :path: site
+  - :path: note
+  - :path: reaction.date
+  - :path: reaction.detail
+    :types:
+    - Reference
+:mandatory_elements:
+- Immunization.status
+- Immunization.vaccineCode
+- Immunization.patient
+- Immunization.occurrence[x]
+- Immunization.performer.actor
+- Immunization.reaction.date
+- Immunization.reaction.detail
+- Immunization.protocolApplied.doseNumber[x]
+:bindings:
+- :type: code
+  :strength: required
+  :system: http://hl7.org/fhir/ValueSet/immunization-status
+  :path: status
+:references:
+- :path: Immunization.patient
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient
+  :resource_types:
+  - Patient
+- :path: Immunization.encounter
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter
+  :resource_types:
+  - Encounter
+- :path: Immunization.location
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-location
+  :resource_types:
+  - Location
+- :path: Immunization.manufacturer
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+- :path: Immunization.performer.actor
+  :profiles:
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role
+  - https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility
+  :resource_types:
+  - Practitioner
+  - PractitionerRole
+  - Organization
+- :path: Immunization.reasonReference
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Condition|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/Observation|4.0.1
+  - http://hl7.org/fhir/StructureDefinition/DiagnosticReport|4.0.1
+- :path: Immunization.reaction.detail
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Observation|4.0.1
+- :path: Immunization.protocolApplied.authority
+  :profiles:
+  - http://hl7.org/fhir/StructureDefinition/Organization|4.0.1
+:tests:
+- :id: fiji_core_v091_ci_build_immunization_read_test
+  :file_name: immunization_read_test.rb
+- :id: fiji_core_v091_ci_build_immunization_validation_test
+  :file_name: immunization_validation_test.rb
+- :id: fiji_core_v091_ci_build_immunization_must_support_test
+  :file_name: immunization_must_support_test.rb
+- :id: fiji_core_v091_ci_build_immunization_reference_resolution_test
+  :file_name: immunization_reference_resolution_test.rb
+:id: fiji_core_v091_ci_build_immunization
+:file_name: immunization_group.rb
+:delayed_references:
+- :path: encounter
+  :resources:
+  - Encounter
+- :path: location
+  :resources:
+  - Location
+- :path: performer.actor
+  :resources:
+  - Practitioner
+  - PractitionerRole
+  - Organization
