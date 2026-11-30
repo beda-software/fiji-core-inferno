@@ -108,11 +108,11 @@ module FijiCoreTestKit
       links [
         {
           label: 'Report Issue',
-          url: 'https://github.com/example/fiji-core-test-kit/issues'
+          url: 'https://github.com/beda-software/fiji-core-inferno/issues'
         },
         {
           label: 'Source Code',
-          url: 'https://github.com/example/fiji-core-test-kit'
+          url: 'https://github.com/beda-software/fiji-core-inferno'
         },
         {
           label: 'Implementation Guide',

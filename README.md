@@ -1,75 +1,26 @@
-# WIP: Inferno Suite Template
+# Fiji Core Inferno Test Kit
 
-A starter template for building [Inferno](https://inferno-framework.github.io/) test kits against one or more FHIR Implementation Guides. It ships with a configuration wizard that replaces all placeholders in one go, so you can go from clone to a working test kit in minutes — and a second wizard command to add each IG as its own suite, so one deployment can serve multiple IGs (or multiple versions of the same IG) side by side.
+An [Inferno](https://inferno-framework.github.io/) test kit for the
+[Fiji Core FHIR Implementation Guide](https://core.fhir.health.gov.fj/index.html)
+(`fj.gov.health.fhir.core`). The tests are generated from the IG package, and the
+current suite targets IG version `0.9.1-ci-build`.
 
 ## Quick start
 
-### Option 1 — Bootstrap script (recommended)
-
-Download [create.sh](create.sh) once, then run it from any directory:
-
 ```sh
-curl -fsSL https://raw.githubusercontent.com/beda-software/inferno-suite-template/main/create.sh -o create.sh
-chmod +x create.sh
-./create.sh my-test-kit          # clones template, strips history, runs wizard
-./create.sh my-test-kit --no-wizard  # skip the wizard
+make setup   # pull images, build, run DB migrations
+make run     # start the stack; the "Fiji Core" suite shows up in the Inferno UI
 ```
 
-The script clones the template, reinitialises git, and (optionally) launches the configuration wizard. It auto-detects Docker or a local Ruby installation for the wizard step.
+## Updating the IG and regenerating tests
 
-### Option 2 — Manual clone + Docker wizard
-
-```sh
-git clone https://github.com/beda-software/inferno-suite-template my-test-kit
-cd my-test-kit
-./bin/setup.sh          # interactive wizard (requires Docker)
-# ./bin/setup.sh --dry-run  # preview without writing files
-```
-
-### Option 3 — Manual clone + local Ruby wizard
-
-```sh
-git clone https://github.com/beda-software/inferno-suite-template my-test-kit
-cd my-test-kit
-gem install thor
-ruby bin/wizard          # interactive wizard
-# ruby bin/wizard --dry-run
-```
-
-The wizard has two commands, run in order. `configure` sets the kit-wide identity once:
-
-| Section | What it configures |
-|---|---|
-| Kit identity | Gem name (snake_case) and Ruby module name (CamelCase) |
-| Author & gem metadata | Author, email, summary, GitHub URL |
-
-`add_ig` configures one Implementation Guide as its own suite — run it once per IG, including
-the first one:
-
-| Section | What it configures |
-|---|---|
-| Implementation Guide | Package ID, name, version, URLs, CapabilityStatement URL |
-| Suite | Display title (this is what `configs/<slug>/` and `lib/<slug>_test_kit/` are named after), terminology server URL |
-| Default constants | Pre-filled FHIR server URL, patient/encounter/practitioner IDs |
-
-After `configure` finishes, add your first IG (repeat for each additional one):
-
-```sh
-ruby bin/wizard add_ig          # or: ./bin/setup.sh add_ig (Docker)
-```
-
-Then, per IG (substitute that IG's slug — the suite title, lowercased with underscores, e.g. "AU Core" → `au_core`):
-
-1. Place its IG package at `lib/<slug>_test_kit/igs/<version>.tgz` — either manually, or by
-   running `make ig_download IG=<slug>` (or `MODE=local make ig_download IG=<slug>`), which uses
-   the [fhir_packages_manager](https://rubygems.org/gems/fhir_packages_manager) gem to fetch the
-   latest non-ignored version of that IG from `packages.fhir.org`/`packages.simplifier.net`,
-   save it into place, and update `configs/<slug>/config.json` accordingly. Omit `IG=` to
-   download every configured IG at once. List package/version combinations to skip in
-   `fhir_packages_ignore.yml` (shared across all IGs).
-2. Run `make generate IG=<slug>` to generate tests from that IG (or `MODE=local make generate
-   IG=<slug>` to run without Docker; omit `IG=` to generate every configured IG at once)
-3. Run `make run` to start the stack — every generated suite shows up as its own entry in the Inferno UI
+1. Fetch the latest IG package with `make ig_download IG=fiji_core` (or
+   `MODE=local make ig_download IG=fiji_core` without Docker). This uses the
+   [fhir_packages_manager](https://rubygems.org/gems/fhir_packages_manager) gem to download the
+   latest non-ignored version from `packages.fhir.org`/`packages.simplifier.net`, saves it to
+   `lib/fiji_core_test_kit/igs/<version>.tgz` and updates `configs/fiji_core/config.json`.
+   Package/version combinations to skip go in `fhir_packages_ignore.yml`.
+2. Regenerate the tests with `make generate IG=fiji_core` (or `MODE=local make generate IG=fiji_core`).
 
 ## Running the stack
 
@@ -131,8 +82,7 @@ needed).
 Both jobs use Ruby 3.3.6 via `ruby/setup-ruby` with `bundler-cache: true`.
 
 `.github/workflows/update-ig-suites.yml` is manual only (`workflow_dispatch`). It runs
-`make ig_download` then `make generate` for one IG (set the `ig` input to its slug) or every
-configured IG (leave `ig` blank), and opens a pull request with the result — only if something
+`make ig_download` then `make generate` (set the `ig` input to `fiji_core`, or leave it blank for every configured IG), and opens a pull request with the result — only if something
 actually changed. The PR body includes a before/after IG-version table per IG. It uses the
 default `GITHUB_TOKEN` to push, so — per GitHub's own restriction on token-triggered pushes —
 `ci.yml` won't automatically run on the branch it creates; re-run `ci.yml` manually on that
@@ -140,88 +90,50 @@ branch, or swap in a PAT secret via the workflow's `token:` input if you want it
 
 ## Configuration
 
-Every IG lives in its own `configs/<slug>/config.json`, written by `bin/wizard add_ig` — there's
-no single shared config file. `<slug>` is the suite title lowercased with spaces turned into
-underscores (this must match exactly, since the generator derives `lib/<slug>_test_kit/` from
-the same title — the wizard computes it for you). `configs/_template.json` is the seed `add_ig`
-copies from, not an active IG itself.
+The suite is configured in `configs/fiji_core/config.json`. Any other `config*.json` file next
+to it (e.g. `config.200.json`) is applied as an override for one specific IG version, so several
+IG versions can be generated into the same suite. `rake ig:generate[fiji_core]` (what
+`make generate IG=fiji_core` runs) calls the generator once per override file, merging the base
+config first each time.
 
-A `configs/<slug>/` directory can hold more than one file — `config.json` is always the base,
-and any other `config*.json` file next to it (e.g. `config.200.json`) is applied as an override
-for one specific IG *version*, letting you generate multiple versions of the same IG into the
-same suite. `rake ig:generate[<slug>]` (what `make generate IG=<slug>` runs) calls the
-generator once per override file found, base config merged first each time.
+Key sections:
 
-### Migrating an existing single-IG repo onto this layout
-
-If your project predates this template's `configs/<slug>/` layout (its IG config still lives as
-a root-level file, e.g. `config.json` or a `config.basic.json` + `config.200.json` pair), run
-`bin/migrate_to_configs_dir.rb --slug <slug> --base <file> [--override <file> ...]` from that
-repo's root. It asserts `--slug` matches the base config's own `suite.title` before touching
-anything (a mismatch there would silently break generation later), `git mv`s the file(s) into
-`configs/<slug>/`, and prints any remaining references to the old paths in `Rakefile`/`Makefile`/
-`.github/workflows/*.yml` for you to update by hand — it deliberately doesn't try to rewrite
-those itself. `lib/` is never touched.
-
-Key sections inside one `configs/<slug>/config.json`:
-
-- **`ig`** — IG package metadata and CapabilityStatement URLs (optionally `registries`, an array of
+- **`ig`**: IG package metadata and CapabilityStatement URLs (optionally `registries`, an array of
   package registry base URLs for `make ig_download` to check; defaults to `packages.fhir.org` and
   `packages.simplifier.net`)
-- **`suite`** — display title, terminology server, outer groups, sidebar links
-- **`constants`** — default values pre-filled in the Inferno UI
-- **`configs.profiles`** — per-profile options (filters, search params, must-support exclusions)
-- **`configs.resources`** — per-resource options (e.g. `"skip": true`)
-
-See [TEMPLATE_PLACEHOLDERS.txt](TEMPLATE_PLACEHOLDERS.txt) for a full list of every placeholder and which files it appears in.
+- **`suite`**: display title, terminology server, outer groups, sidebar links
+- **`constants`**: default values pre-filled in the Inferno UI
+- **`configs.profiles`**: per-profile options (filters, search params, must-support exclusions)
+- **`configs.resources`**: per-resource options (e.g. `"skip": true`)
 
 ## Project structure
 
 ```
-.github/
-  workflows/
-    ci.yml               # rubocop + rspec on every push
-    update-ig-suites.yml # manual: download latest IG(s), regenerate, open a PR
+.github/workflows/
+  ci.yml               # rubocop + rspec on every push
+  publish-gem.yml      # publish the gem on release
+  update-ig-suites.yml # manual: download the latest IG, regenerate, open a PR
 bin/
-  wizard            # configuration wizard (Ruby / Thor) — configure + add_ig
-  setup.sh          # runs the wizard inside a Docker container
-  migrate_to_configs_dir.rb # one-off script for backporting a pre-multi-IG repo onto this layout
+  hot-reload        # restarts inferno/worker when lib/**/*.rb changes
   ci/               # helper scripts update-ig-suites.yml uses to diff IG versions for its PR body
-config/
-  database.yml      # DB connection config
-  nginx.conf        # nginx reverse-proxy config
-  puma.rb           # Puma web server config
-configs/
-  _template.json    # seed config `bin/wizard add_ig` copies from — not an active IG itself
-  <slug>/
-    config.json     # base config for this IG (ig, suite, constants, configs.profiles/resources)
-    config.*.json   # optional per-version overrides, applied after config.json
-env/
-  app               # app environment variables
-  aidbox            # Aidbox-specific environment variables
+config/             # database, nginx and puma config
+configs/fiji_core/
+  config.json                # generator config for the Fiji Core suite
+  capability-statement.json  # extra resource loaded via suite.extra_json_paths
+env/                # app and Aidbox environment variables
 lib/
-  my_test_kit.rb    # main kit entry point (kit identity only — no IG-specific code)
-  my_test_kit/
+  fiji_core_test_kit.rb      # entry point, requires the generated suite
+  fiji_core_test_kit/
     version.rb      # gem version
-  <slug>_test_kit.rb # one per configured IG — accumulates require_relative lines per version
-  <slug>_test_kit/
-    igs/            # that IG's .tgz packages
-    generated/      # that IG's auto-generated tests (do not edit)
-spec/               # RSpec test suite
-.env.example        # template for .env — copy to .env (git-ignored) and fill in secrets
-.gitignore
-.rubocop.yml        # excludes lib/*_test_kit/generated/** — generated code isn't hand-style-checked
-fhir_packages_ignore.yml # package/version combos `make ig_download` should skip, across every IG
-Makefile            # common dev tasks (most accept IG=<slug> to target one IG)
-Procfile            # process definitions for foreman/overmind
-Rakefile            # Rake task definitions (ig:generate[slug], ig:download[slug])
-compose.yaml        # default Docker Compose stack
-compose.aidbox.yaml # override for MODE=aidbox — layered on top of compose.yaml, not standalone
-config.ru           # Rack entry point — boots Inferno::Application, mounts Inferno::Web.app
-Dockerfile
-my_test_kit.gemspec # gem metadata (kit identity — see TEMPLATE_PLACEHOLDERS.txt)
+    igs/            # IG .tgz packages
+    generated/      # auto-generated tests (do not edit)
+.env.example        # template for .env (copy it to .env, which is git-ignored)
+fhir_packages_ignore.yml # package/version combos `make ig_download` should skip
+fiji_core_test_kit.gemspec
 search-params.json  # extra SearchParameter resources, referenced via suite.extra_json_paths
-worker.rb           # background worker entry point
+compose.yaml        # default Docker Compose stack
+compose.aidbox.yaml # override for MODE=aidbox, layered on top of compose.yaml
+Makefile, Rakefile, Procfile, Dockerfile, config.ru, worker.rb
 ```
 
 ## License

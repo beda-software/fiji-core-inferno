@@ -7,9 +7,9 @@ Gem::Specification.new do |spec|
   spec.version       = FijiCoreTestKit::VERSION
   spec.authors       = ['Pavel Rozhkov']
   spec.email         = ['pavel.r@beda.software']
-  spec.summary       = 'Inferno test kit'
-  spec.description   = 'Inferno test kit'
-  spec.homepage      = 'https://github.com/example/fiji-core-test-kit'
+  spec.summary       = 'Inferno test kit for the Fiji Core FHIR Implementation Guide'
+  spec.description   = 'Inferno test kit for the Fiji Core FHIR Implementation Guide'
+  spec.homepage      = 'https://github.com/beda-software/fiji-core-inferno'
   spec.license       = 'Apache-2.0'
   spec.add_dependency 'inferno_core', '>= 1.0.6'
   spec.add_dependency 'smart_app_launch_test_kit', '>= 0.4.0'
@@ -20,7 +20,7 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency 'webmock', '~> 3.11'
   spec.required_ruby_version = Gem::Requirement.new('>= 3.3.6')
   spec.metadata['homepage_uri'] = spec.homepage
-  spec.metadata['source_code_uri'] = 'https://github.com/example/fiji-core-test-kit'
+  spec.metadata['source_code_uri'] = 'https://github.com/beda-software/fiji-core-inferno'
   spec.metadata['rubygems_mfa_required'] = 'true'
   spec.files = [
     Dir['lib/**/*.rb'],

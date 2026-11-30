@@ -18,7 +18,7 @@ jobs:
           ruby-version: 3.3.6
       # Guard against version drift: a release tag must match the gem's version so we
       # never publish (or tag) a version that doesn't match the code. Read straight from
-      # the gemspec so this keeps working after the wizard renames the kit.
+      # the gemspec so this keeps working if the kit is ever renamed.
       - name: Verify tag matches gem version
         if: github.event_name == 'release'
         run: |

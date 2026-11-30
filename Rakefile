@@ -36,7 +36,7 @@ def ig_dirs(slug)
   return dirs unless dirs.empty?
 
   puts(if slug.to_s.empty?
-         'No IGs configured yet — run `ruby bin/wizard add_ig` first.'
+         'No IGs configured yet — add one under configs/<slug>/config.json.'
        else
          "No configs/#{slug}/ directory found."
        end)
