@@ -11,7 +11,7 @@ group :development, :test do
 end
 
 gem 'fhir_packages_manager', '~> 0.3.0'
-gem 'inferno_suite_generator', github: 'hl7au/inferno_suite_generator', branch: 'fix-multiple-resources'
+gem 'inferno_suite_generator', github: 'hl7au/inferno_suite_generator', branch: 'main'
 gem 'pg', '~> 1.5'
 gem 'rubocop', '~> 1.63.2'
 gem 'rubocop-erb', '~> 0.3.0'

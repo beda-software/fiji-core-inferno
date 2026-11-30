@@ -1,7 +1,7 @@
 GIT
   remote: https://github.com/hl7au/inferno_suite_generator.git
-  revision: 8a40953d569dd019e59ddfcfc1080178f14b11bd
-  branch: fix-multiple-resources
+  revision: a8d92c68d6bbfc044c9bc3ad113b5feb8fb0738b
+  branch: main
   specs:
     inferno_suite_generator (0.1.0)
       deep_merge (~> 1.2, >= 1.2.2)
