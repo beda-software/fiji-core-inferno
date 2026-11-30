@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :immunization_ids,
             title: 'Immunization IDs',
             description: 'Comma separated list of immunization IDs that in sum contain all MUST SUPPORT elements',
-            default: 'FijiImmunizationReactionExample, FijiTdapImmunizationExample',
+            default: '',
             optional: true
       
 

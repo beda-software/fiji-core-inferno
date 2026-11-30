@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :encounter_ids,
             title: 'Encounter IDs',
             description: 'Comma separated list of encounter IDs that in sum contain all MUST SUPPORT elements',
-            default: 'FijiEncounterExample',
+            default: '',
             optional: true
       
 

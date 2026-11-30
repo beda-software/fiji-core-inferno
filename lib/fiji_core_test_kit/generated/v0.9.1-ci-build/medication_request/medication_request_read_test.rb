@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :medication_request_ids,
             title: 'MedicationRequest IDs',
             description: 'Comma separated list of medication request IDs that in sum contain all MUST SUPPORT elements',
-            default: 'FijiMedicationRequestExample',
+            default: '',
             optional: true
       
 

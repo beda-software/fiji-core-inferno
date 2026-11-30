@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :practitioner_role_ids,
             title: 'PractitionerRole IDs',
             description: 'Comma separated list of practitioner role IDs that in sum contain all MUST SUPPORT elements',
-            default: 'FijiPractitionerRoleExample',
+            default: '',
             optional: true
       
 

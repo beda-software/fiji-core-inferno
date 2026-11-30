@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :related_person_ids,
             title: 'RelatedPerson IDs',
             description: 'Comma separated list of related person IDs that in sum contain all MUST SUPPORT elements',
-            default: 'FijiRelatedPersonExample',
+            default: '',
             optional: true
       
 

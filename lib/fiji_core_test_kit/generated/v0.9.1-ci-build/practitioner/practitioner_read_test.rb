@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :practitioner_ids,
             title: 'Practitioner IDs',
             description: 'Comma separated list of practitioner IDs that in sum contain all MUST SUPPORT elements',
-            default: 'FijiPractitionerExample, FijiRadiologistExample',
+            default: '',
             optional: true
       
 

@@ -123,7 +123,7 @@ module FijiCoreTestKit
       input :url,
         title: 'FHIR Endpoint',
         description: 'URL of the FHIR endpoint',
-        default: 'https://example.com/fhir'
+        default: ''
       input :smart_credentials,
         title: 'OAuth Credentials',
         type: :oauth_credentials,

@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :location_ids,
             title: 'Location IDs',
             description: 'Comma separated list of location IDs that in sum contain all MUST SUPPORT elements',
-            default: 'FijiLocationExample',
+            default: '',
             optional: true
       
 

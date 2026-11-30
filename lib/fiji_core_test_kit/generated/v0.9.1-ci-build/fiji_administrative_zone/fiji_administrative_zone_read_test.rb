@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :organization_ids,
             title: 'Organization IDs',
             description: 'Comma separated list of organization IDs that in sum contain all MUST SUPPORT elements',
-            default: 'FijiClinicExample, FijiHospitalExample, FijiDivisionExample, FijiDivisionExampleCentral, FijiSubdivisionExample, FijiSubdivisionExampleNamosi, FijiMedicalAreaExample, FijiNursingZoneExample',
+            default: '',
             optional: true
       
 

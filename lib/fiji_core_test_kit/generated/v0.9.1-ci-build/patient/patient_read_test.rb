@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :patient_ids,
             title: 'Patient IDs',
             description: 'Comma separated list of patient IDs that in sum contain all MUST SUPPORT elements',
-            default: 'FijiPatientExample, FijiPatientExample1, FijiPatientExample2, FijiPatientChildExample, FijiPatientFijiIndo',
+            default: '',
             optional: true
       
 

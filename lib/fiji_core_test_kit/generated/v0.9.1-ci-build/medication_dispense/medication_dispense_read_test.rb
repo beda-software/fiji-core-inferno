@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :medication_dispense_ids,
             title: 'MedicationDispense IDs',
             description: 'Comma separated list of medication dispense IDs that in sum contain all MUST SUPPORT elements',
-            default: 'FijiMedicationDispenseExample',
+            default: '',
             optional: true
       
 

@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :specimen_ids,
             title: 'Specimen IDs',
             description: 'Comma separated list of specimen IDs that in sum contain all MUST SUPPORT elements',
-            default: 'FijiSpecimenExample',
+            default: '',
             optional: true
       
 

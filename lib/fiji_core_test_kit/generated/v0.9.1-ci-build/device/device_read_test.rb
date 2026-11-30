@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :device_ids,
             title: 'Device IDs',
             description: 'Comma separated list of device IDs that in sum contain all MUST SUPPORT elements',
-            default: 'FijiDeviceExamplePulseOximeter, FijiDeviceExampleScale, FijiDeviceExampleStadiometer',
+            default: '',
             optional: true
       
 

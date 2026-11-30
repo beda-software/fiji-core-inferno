@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :observation_ids,
             title: 'Observation IDs',
             description: 'Comma separated list of observation IDs that in sum contain all MUST SUPPORT elements',
-            default: 'FijiDiagnosticObservationChestXrayReport, FijiDiagnosticObservationPleuralEffusion, FijiDiagnosticObservationPulmonaryConsolidation, ExampleArterialPO2, ExampleHDLCholesterol, ExampleLDLCholesterol, ExampleLipidPanel, ExampleTotalCholesterol, ExampleTriglycerides, ExampleBloodPressure, Example-BMI, FijiBodyTemperatureExample, FijiHeadCircumferenceExample, HeartRateExample, Example-BodyHeight, OxygenSaturationExample, RespiratoryRateExample, Example-BodyWeight',
+            default: '',
             optional: true
       
 

@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :allergy_intolerance_ids,
             title: 'AllergyIntolerance IDs',
             description: 'Comma separated list of allergy intolerance IDs that in sum contain all MUST SUPPORT elements',
-            default: 'FijiAllergyIntoleranceExample',
+            default: '',
             optional: true
       
 

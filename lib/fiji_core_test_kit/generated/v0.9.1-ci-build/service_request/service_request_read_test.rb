@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :service_request_ids,
             title: 'ServiceRequest IDs',
             description: 'Comma separated list of service request IDs that in sum contain all MUST SUPPORT elements',
-            default: 'sr-ct-head-001',
+            default: '',
             optional: true
       
 

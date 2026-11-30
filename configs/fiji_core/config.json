@@ -33,28 +33,7 @@
       }
     ]
   },
-  "constants": {
-    "default_fhir_server": "https://example.com/fhir",
-    "read_ids.patient": "FijiPatientExample, FijiPatientExample1, FijiPatientExample2, FijiPatientChildExample, FijiPatientFijiIndo",
-    "read_ids.organization": "FijiClinicExample, FijiHospitalExample, FijiDivisionExample, FijiDivisionExampleCentral, FijiSubdivisionExample, FijiSubdivisionExampleNamosi, FijiMedicalAreaExample, FijiNursingZoneExample",
-    "read_ids.practitioner": "FijiPractitionerExample, FijiRadiologistExample",
-    "read_ids.practitioner_role": "FijiPractitionerRoleExample",
-    "read_ids.location": "FijiLocationExample",
-    "read_ids.related_person": "FijiRelatedPersonExample",
-    "read_ids.allergy_intolerance": "FijiAllergyIntoleranceExample",
-    "read_ids.condition": "condition-example-diabetes2",
-    "read_ids.encounter": "FijiEncounterExample",
-    "read_ids.immunization": "FijiImmunizationReactionExample, FijiTdapImmunizationExample",
-    "read_ids.procedure": "AppendectomyProcedureExample",
-    "read_ids.observation": "FijiDiagnosticObservationChestXrayReport, FijiDiagnosticObservationPleuralEffusion, FijiDiagnosticObservationPulmonaryConsolidation, ExampleArterialPO2, ExampleHDLCholesterol, ExampleLDLCholesterol, ExampleLipidPanel, ExampleTotalCholesterol, ExampleTriglycerides, ExampleBloodPressure, Example-BMI, FijiBodyTemperatureExample, FijiHeadCircumferenceExample, HeartRateExample, Example-BodyHeight, OxygenSaturationExample, RespiratoryRateExample, Example-BodyWeight",
-    "read_ids.diagnostic_report": "dr-ct-head-001, ExampleLipidPanelReport",
-    "read_ids.service_request": "sr-ct-head-001",
-    "read_ids.specimen": "FijiSpecimenExample",
-    "read_ids.medication_request": "FijiMedicationRequestExample",
-    "read_ids.medication_dispense": "FijiMedicationDispenseExample",
-    "read_ids.medication": "FijiMedicationExample",
-    "read_ids.device": "FijiDeviceExamplePulseOximeter, FijiDeviceExampleScale, FijiDeviceExampleStadiometer"
-  },
+  "constants": {},
   "configs": {
     "generic": {
       "expectation": [

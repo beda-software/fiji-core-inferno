@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :condition_ids,
             title: 'Condition IDs',
             description: 'Comma separated list of condition IDs that in sum contain all MUST SUPPORT elements',
-            default: 'condition-example-diabetes2',
+            default: '',
             optional: true
       
 

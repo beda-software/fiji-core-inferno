@@ -12,7 +12,7 @@ module FijiCoreTestKit
       input :procedure_ids,
             title: 'Procedure IDs',
             description: 'Comma separated list of procedure IDs that in sum contain all MUST SUPPORT elements',
-            default: 'AppendectomyProcedureExample',
+            default: '',
             optional: true
       
 
