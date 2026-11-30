@@ -1,0 +1,59 @@
+#!/bin/sh
+#
+# Restart a long-running command whenever a .rb file under lib/ changes.
+#
+# Why not inotify / rerun / listen?
+#   Docker bind mounts from a Windows (WSL2) or macOS host do NOT reliably
+#   deliver filesystem change events into the container, and the mtime the
+#   container sees is often stale. Reading file *contents* through the mount
+#   always works, so this script hashes lib/ on an interval and restarts on
+#   any change. Slower to react than real events, but reliable on every host
+#   OS -- unlike the `rerun` gem, which needs working polling/events.
+#
+# Usage (from compose.yaml):
+#   command: sh bin/hot-reload bundle exec puma
+#   command: sh bin/hot-reload bundle exec sidekiq -r ./worker.rb
+#
+# Tuning (env vars):
+#   HOT_RELOAD_INTERVAL  seconds between checks           (default 2)
+#   HOT_RELOAD_DIR       directory tree to watch          (default lib)
+#   HOT_RELOAD_PATTERN   find(1) -name pattern to match   (default *.rb)
+
+set -eu
+
+INTERVAL="${HOT_RELOAD_INTERVAL:-2}"
+WATCH_DIR="${HOT_RELOAD_DIR:-lib}"
+PATTERN="${HOT_RELOAD_PATTERN:-*.rb}"
+CHILD=""
+
+fingerprint() {
+  # per-file hash + path, sorted -> detects edits, adds, removes, renames
+  find "$WATCH_DIR" -name "$PATTERN" -type f -exec md5sum {} + 2>/dev/null | sort | md5sum
+}
+
+start() {
+  "$@" &
+  CHILD=$!
+}
+
+stop() {
+  [ -n "$CHILD" ] || return 0
+  kill "$CHILD" 2>/dev/null || true
+  wait "$CHILD" 2>/dev/null || true
+  CHILD=""
+}
+
+trap 'stop; exit 0' TERM INT
+
+PREV="$(fingerprint)"
+echo "[hot-reload] watching $WATCH_DIR/**/$PATTERN every ${INTERVAL}s -> $*"
+start "$@"
+
+while sleep "$INTERVAL"; do
+  CUR="$(fingerprint)"
+  [ "$CUR" = "$PREV" ] && continue
+  echo "[hot-reload] change detected -> restarting"
+  PREV="$CUR"
+  stop
+  start "$@"
+done

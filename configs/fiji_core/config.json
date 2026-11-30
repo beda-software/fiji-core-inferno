@@ -1,0 +1,181 @@
+{
+  "ig": {
+    "id": "fj.gov.health.fhir.core",
+    "name": "Fiji Core",
+    "version": "0.9.1-ci-build",
+    "link": "https://core.fhir.health.gov.fj/index.html",
+    "package_archive_path": "lib/fiji_core_test_kit/igs/0.9.1-ci-build.tgz",
+    "cs_profile_url": "https://core.fhir.health.gov.fj/CapabilityStatement/fiji-core-server",
+    "cs_version_specific_url": "https://core.fhir.health.gov.fj/CapabilityStatement/fiji-core-server"
+  },
+  "suite": {
+    "title": "Fiji Core",
+    "rewrite_igs": "/home/igs/fiji_core_test_kit/igs/0.9.1-ci-build.tgz",
+    "extra_json_paths": [
+      "search-params.json",
+      "configs/fiji_core/capability-statement.json"
+    ],
+    "tx_server_url": "https://tx.fhir.org/r4",
+    "extra_imports": [],
+    "outer_groups": [],
+    "links": [
+      {
+        "label": "Report Issue",
+        "url": "https://github.com/example/fiji-core-test-kit/issues"
+      },
+      {
+        "label": "Source Code",
+        "url": "https://github.com/example/fiji-core-test-kit"
+      },
+      {
+        "label": "Implementation Guide",
+        "url": "https://core.fhir.health.gov.fj/index.html"
+      }
+    ]
+  },
+  "constants": {
+    "default_fhir_server": "https://example.com/fhir",
+    "read_ids.patient": "FijiPatientExample, FijiPatientExample1, FijiPatientExample2, FijiPatientChildExample, FijiPatientFijiIndo",
+    "read_ids.organization": "FijiClinicExample, FijiHospitalExample, FijiDivisionExample, FijiDivisionExampleCentral, FijiSubdivisionExample, FijiSubdivisionExampleNamosi, FijiMedicalAreaExample, FijiNursingZoneExample",
+    "read_ids.practitioner": "FijiPractitionerExample, FijiRadiologistExample",
+    "read_ids.practitioner_role": "FijiPractitionerRoleExample",
+    "read_ids.location": "FijiLocationExample",
+    "read_ids.related_person": "FijiRelatedPersonExample",
+    "read_ids.allergy_intolerance": "FijiAllergyIntoleranceExample",
+    "read_ids.condition": "condition-example-diabetes2",
+    "read_ids.encounter": "FijiEncounterExample",
+    "read_ids.immunization": "FijiImmunizationReactionExample, FijiTdapImmunizationExample",
+    "read_ids.procedure": "AppendectomyProcedureExample",
+    "read_ids.observation": "FijiDiagnosticObservationChestXrayReport, FijiDiagnosticObservationPleuralEffusion, FijiDiagnosticObservationPulmonaryConsolidation, ExampleArterialPO2, ExampleHDLCholesterol, ExampleLDLCholesterol, ExampleLipidPanel, ExampleTotalCholesterol, ExampleTriglycerides, ExampleBloodPressure, Example-BMI, FijiBodyTemperatureExample, FijiHeadCircumferenceExample, HeartRateExample, Example-BodyHeight, OxygenSaturationExample, RespiratoryRateExample, Example-BodyWeight",
+    "read_ids.diagnostic_report": "dr-ct-head-001, ExampleLipidPanelReport",
+    "read_ids.service_request": "sr-ct-head-001",
+    "read_ids.specimen": "FijiSpecimenExample",
+    "read_ids.medication_request": "FijiMedicationRequestExample",
+    "read_ids.medication_dispense": "FijiMedicationDispenseExample",
+    "read_ids.medication": "FijiMedicationExample",
+    "read_ids.device": "FijiDeviceExamplePulseOximeter, FijiDeviceExampleScale, FijiDeviceExampleStadiometer"
+  },
+  "configs": {
+    "generic": {
+      "expectation": [
+        "SHALL",
+        "SHOULD",
+        "MAY"
+      ],
+      "search_params_to_ignore": [
+        "_count",
+        "_sort",
+        "_include"
+      ]
+    },
+    "profiles": {
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-location": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-related-person": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-allergy-intolerance": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-condition": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-immunization": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-procedure": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-diagnostic-observation": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-blood-pressure": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-bmi": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-body-temperature": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-head-circumference": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-heart-rate": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-height": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-oxygen-saturation": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-respiratory-rate": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-weight": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-imaging-diagnostic-report": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-laboratory-diagnostic-report": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-service-request": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-specimen": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication-request": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication-dispense": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication": {
+        "first_class_profile": "read"
+      },
+      "https://core.fhir.health.gov.fj/StructureDefinition/fiji-device": {
+        "first_class_profile": "read"
+      }
+    },
+    "resources": {
+      "Medication": {
+        "skip": true
+      },
+      "DiagnosticReport": {
+        "skip": true
+      },
+      "Bundle": {
+        "skip": true
+      },
+      "Parameters": {
+        "skip": true
+      }
+    }
+  }
+}

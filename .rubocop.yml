@@ -1,0 +1,35 @@
+AllCops:
+  SuggestExtensions: false
+  TargetRubyVersion: 3.3
+  Exclude:
+    - 'vendor/**/*'
+    - 'tmp/**/*'
+    - 'node_modules/**/*'
+    - '.git/**/*'
+    - 'lib/*_test_kit/generated/**/*'
+
+Metrics/AbcSize:
+  Exclude:
+    - 'bin/**/*'
+    - 'Rakefile'
+
+Gemspec/RequireMFA:
+  Enabled: false
+
+Metrics/MethodLength:
+  Exclude:
+    - 'bin/**/*'
+    - 'Rakefile'
+
+Metrics/CyclomaticComplexity:
+  Exclude:
+    - 'bin/**/*'
+    - 'Rakefile'
+
+Metrics/PerceivedComplexity:
+  Exclude:
+    - 'bin/**/*'
+    - 'Rakefile'
+
+Style/Documentation:
+  Enabled: false

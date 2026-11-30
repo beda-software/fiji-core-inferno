@@ -1,0 +1,61 @@
+# Aidbox override — layered ON TOP of compose.yaml, never used alone:
+#
+#   docker compose -f compose.yaml -f compose.aidbox.yaml up
+#
+# `MODE=aidbox make <target>` wires both files in for you.
+#
+# It swaps the default HL7 validator-wrapper for an Aidbox-backed validator
+# (validator-api + validator-api-worker). Everything else — inferno,
+# inferno-worker, fhirpath, nginx, redis, postgres — is inherited unchanged
+# from compose.yaml.
+
+services:
+  # Wait for the Aidbox validator worker before booting.
+  inferno:
+    depends_on:
+      validator-api-worker:
+        condition: service_started
+
+  inferno-worker:
+    depends_on:
+      validator-api-worker:
+        condition: service_started
+
+  # Replace the validator-wrapper image with Aidbox. The base file's
+  # `SESSION_CACHE_DURATION` env and `./lib:/home/igs` mount still merge in here;
+  # both are inert for the Aidbox image.
+  validator-api:
+    image: docker.io/healthsamurai/aidboxone:2605
+    depends_on:
+      postgres:
+        condition: service_healthy
+    links:
+      - "postgres:database"
+    ports:
+      - "127.0.0.1:3500:3500"
+    env_file:
+      - ./env/aidbox
+      - path: .env
+        required: false
+    volumes:
+      - ./resources:/resources
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      interval: 1s
+      timeout: 20s
+      retries: 100
+      test: curl --fail http://validator-api:3500/health || exit 1
+
+  validator-api-worker:
+    image: ghcr.io/beda-software/aidbox-validator/aidbox-validator:main-891628f
+    depends_on:
+      validator-api:
+        condition: service_healthy
+    links:
+      - validator-api
+    env_file:
+      - ./env/app
+      - path: .env
+        required: false
+    tty: true

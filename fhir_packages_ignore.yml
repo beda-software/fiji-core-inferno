@@ -1,0 +1,8 @@
+# Package versions to skip when running `make ig_download` (or MODE=local make ig_download).
+# Used by the fhir_packages_manager gem: https://rubygems.org/gems/fhir_packages_manager
+#
+# A bare string ignores every version of that package; a hash pins a single version.
+#
+# - hl7.fhir.r4.core
+# - name: hl7.fhir.au.core
+#   version: 1.1.0-preview

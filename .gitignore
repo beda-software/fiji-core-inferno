@@ -1,0 +1,15 @@
+# Scratch file the IG generator writes to the working directory on every `make generate` run
+# (inferno_suite_generator/core/ig_loader.rb); it's write-only and gets overwritten by whichever
+# IG generated last, so it should never be committed.
+/package_archive_bundle.json
+
+.DS_Store
+
+# Local secrets — copy .env.example to .env and fill in (e.g. AIDBOX_LICENSE).
+/.env
+
+# Runtime data written by the stack — SQLite dev DB and Redis persistence.
+# The .keep files are tracked so the directories survive a fresh clone.
+/data/*.db
+/data/redis/dump.rdb
+/data/redis/appendonlydir/

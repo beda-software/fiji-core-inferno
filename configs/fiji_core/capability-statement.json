@@ -1,0 +1,369 @@
+{
+  "resourceType": "Bundle",
+  "id": "fiji-core-server-capabilitystatement",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "https://core.fhir.health.gov.fj/CapabilityStatement/fiji-core-server",
+      "resource": {
+        "resourceType": "CapabilityStatement",
+        "id": "fiji-core-server",
+        "url": "https://core.fhir.health.gov.fj/CapabilityStatement/fiji-core-server",
+        "version": "0.9.1-ci-build",
+        "name": "FijiCoreServerCapabilityStatement",
+        "title": "Fiji Core Server CapabilityStatement (test kit draft)",
+        "status": "draft",
+        "experimental": true,
+        "date": "2026-11-30",
+        "description": "DRAFT for the Fiji Core Inferno test kit only; not published by the Fiji Core IG. A Fiji Core server SHALL support the read interaction for each listed profile.",
+        "kind": "requirements",
+        "fhirVersion": "4.0.1",
+        "format": [
+          "json"
+        ],
+        "rest": [
+          {
+            "mode": "server",
+            "resource": [
+              {
+                "type": "Patient",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-patient"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "Organization",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-facility",
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-administrative-zone"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "Practitioner",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "PractitionerRole",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-practitioner-role"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "Location",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-location"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "RelatedPerson",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-related-person"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "AllergyIntolerance",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-allergy-intolerance"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "Condition",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-condition"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "Encounter",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-encounter"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "Immunization",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-immunization"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "Procedure",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-procedure"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "Observation",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-diagnostic-observation",
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-pathology-observation",
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-blood-pressure",
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-bmi",
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-body-temperature",
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-head-circumference",
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-heart-rate",
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-height",
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-oxygen-saturation",
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-respiratory-rate",
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-vital-weight"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "DiagnosticReport",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-imaging-diagnostic-report",
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-laboratory-diagnostic-report"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "ServiceRequest",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-service-request"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "Specimen",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-specimen"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "MedicationRequest",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication-request"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "MedicationDispense",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication-dispense"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "Medication",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-medication"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              },
+              {
+                "type": "Device",
+                "supportedProfile": [
+                  "https://core.fhir.health.gov.fj/StructureDefinition/fiji-device"
+                ],
+                "interaction": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                        "valueCode": "SHALL"
+                      }
+                    ],
+                    "code": "read"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

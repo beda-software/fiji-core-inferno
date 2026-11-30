@@ -1,0 +1,79 @@
+name: Update IG Suites
+
+on:
+  workflow_dispatch:
+    inputs:
+      ig:
+        description: 'IG slug to update (configs/<slug>/) — leave empty to update every configured IG'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    name: Download latest IG(s) & regenerate suite(s)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The `pg` gem has no precompiled binary and needs libpq's headers to build.
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y libpq-dev
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.6'
+          bundler-cache: true
+
+      - name: Snapshot IG versions before update
+        run: ruby bin/ci/ig_versions.rb > /tmp/ig_versions_before.txt
+
+      - name: Download latest IG package(s)
+        run: make MODE=local ig_download IG="${{ inputs.ig }}"
+
+      - name: Generate suite(s)
+        run: make MODE=local generate IG="${{ inputs.ig }}"
+
+      - name: Determine branch name
+        id: branch
+        run: |
+          if [ -n "${{ inputs.ig }}" ]; then
+            echo "name=automated/update-ig-${{ inputs.ig }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=automated/update-igs" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build pull request details
+        id: pr
+        run: |
+          ruby bin/ci/ig_versions.rb > /tmp/ig_versions_after.txt
+          if ruby bin/ci/build_ig_update_pr_body.rb /tmp/ig_versions_before.txt /tmp/ig_versions_after.txt > /tmp/pr_body.md; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing changed — every configured IG is already up to date."
+          fi
+
+      # Uses the default GITHUB_TOKEN, which — per GitHub's own restriction on
+      # workflow-triggered-by-a-token events — will NOT auto-trigger ci.yml (neither its
+      # pull_request nor its push trigger fires) for the PR this opens. Re-run ci.yml manually on
+      # the branch, push an empty commit to it, or swap `token:` below for a PAT stored as a repo
+      # secret if you want it to run automatically.
+      - name: Open pull request
+        if: steps.pr.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: 'chore(igs): auto-update generated suite(s)'
+          title: 'Automated IG update (${{ inputs.ig || ''all configured IGs'' }})'
+          body-path: /tmp/pr_body.md
+          branch: ${{ steps.branch.outputs.name }}
+          delete-branch: true
+          add-paths: |
+            configs/**
+            lib/**
+          author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
