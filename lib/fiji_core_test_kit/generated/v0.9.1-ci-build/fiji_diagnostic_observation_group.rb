@@ -1,4 +1,5 @@
 require 'inferno_suite_generator/core/ig_demodata'
+require 'inferno_suite_generator/core/group_metadata'
 require_relative 'fiji_diagnostic_observation/fiji_diagnostic_observation_read_test'
 require_relative 'fiji_diagnostic_observation/fiji_diagnostic_observation_validation_test'
 require_relative 'fiji_diagnostic_observation/fiji_diagnostic_observation_must_support_test'

@@ -1,4 +1,5 @@
 require 'inferno_suite_generator/test_modules/reference_resolution_test'
+require 'inferno_suite_generator/core/group_metadata'
 
 module FijiCoreTestKit
   module FijiCoreV091_CI_BUILD

@@ -1,4 +1,5 @@
 require 'inferno_suite_generator/core/ig_demodata'
+require 'inferno_suite_generator/core/group_metadata'
 require_relative 'fiji_vital_oxygen_saturation/fiji_vital_oxygen_saturation_read_test'
 require_relative 'fiji_vital_oxygen_saturation/fiji_vital_oxygen_saturation_validation_test'
 require_relative 'fiji_vital_oxygen_saturation/fiji_vital_oxygen_saturation_must_support_test'

@@ -1,4 +1,5 @@
 require 'inferno_suite_generator/core/ig_demodata'
+require 'inferno_suite_generator/core/group_metadata'
 require_relative 'procedure/procedure_read_test'
 require_relative 'procedure/procedure_validation_test'
 require_relative 'procedure/procedure_must_support_test'

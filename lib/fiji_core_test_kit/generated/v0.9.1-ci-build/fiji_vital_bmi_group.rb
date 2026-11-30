@@ -1,4 +1,5 @@
 require 'inferno_suite_generator/core/ig_demodata'
+require 'inferno_suite_generator/core/group_metadata'
 require_relative 'fiji_vital_bmi/fiji_vital_bmi_read_test'
 require_relative 'fiji_vital_bmi/fiji_vital_bmi_validation_test'
 require_relative 'fiji_vital_bmi/fiji_vital_bmi_must_support_test'

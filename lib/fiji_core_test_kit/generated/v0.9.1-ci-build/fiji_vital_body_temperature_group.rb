@@ -1,4 +1,5 @@
 require 'inferno_suite_generator/core/ig_demodata'
+require 'inferno_suite_generator/core/group_metadata'
 require_relative 'fiji_vital_body_temperature/fiji_vital_body_temperature_read_test'
 require_relative 'fiji_vital_body_temperature/fiji_vital_body_temperature_validation_test'
 require_relative 'fiji_vital_body_temperature/fiji_vital_body_temperature_must_support_test'

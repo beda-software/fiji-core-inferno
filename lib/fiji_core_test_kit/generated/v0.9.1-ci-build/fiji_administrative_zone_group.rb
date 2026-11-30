@@ -1,4 +1,5 @@
 require 'inferno_suite_generator/core/ig_demodata'
+require 'inferno_suite_generator/core/group_metadata'
 require_relative 'fiji_administrative_zone/fiji_administrative_zone_read_test'
 require_relative 'fiji_administrative_zone/fiji_administrative_zone_validation_test'
 require_relative 'fiji_administrative_zone/fiji_administrative_zone_must_support_test'

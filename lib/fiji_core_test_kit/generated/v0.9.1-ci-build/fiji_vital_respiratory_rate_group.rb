@@ -1,4 +1,5 @@
 require 'inferno_suite_generator/core/ig_demodata'
+require 'inferno_suite_generator/core/group_metadata'
 require_relative 'fiji_vital_respiratory_rate/fiji_vital_respiratory_rate_read_test'
 require_relative 'fiji_vital_respiratory_rate/fiji_vital_respiratory_rate_validation_test'
 require_relative 'fiji_vital_respiratory_rate/fiji_vital_respiratory_rate_must_support_test'
